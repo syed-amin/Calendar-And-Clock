@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Beautiful Calendar — 2025</title>
+  <link rel="shortcut icon" href="img/1.webp" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg1: #0f1724;
+      --bg2: #1e293b;
+      --accent1: #7c3aed;
+      --accent2: #06b6d4;
+      --text-light: #e2e8f0;
+      --muted: rgba(255, 255, 255, 0.65);
+      --today: #facc15;
+      --selected: #22d3ee;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(120deg, var(--bg1), var(--bg2));
+      color: var(--text-light);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    header {
+      text-align: center;
+      width: 100%
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      color: transparent
+    }
+
+    p {
+      color: var(--muted);
+      margin-top: 4px;
+      font-size: 14px
+    }
+
+    .today-display {
+      font-size: 16px;
+      color: #fcd34d;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 10px;
+      word-wrap: break-word;
+    }
+
+    .digital-clock {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fcd34d;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+    }
+
+    .profile {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .profile img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--accent1);
+      display: block;
+    }
+
+    .profile-name {
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .month {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .month:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5)
+    }
+
+    .month-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px
+    }
+
+    .m-name {
+      font-weight: 700;
+      font-size: 14px
+    }
+
+    .m-year {
+      font-size: 10px;
+      color: var(--muted)
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center
+    }
+
+    th {
+      font-size: 10px;
+      color: var(--muted);
+      padding: 4px 0
+    }
+
+    td {
+      padding: 4px 0;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background .2s;
+      font-size: 12px
+    }
+
+    td:hover {
+      background: rgba(255, 255, 255, 0.08)
+    }
+
+    .weekend {
+      color: #fb7185;
+      font-weight: 600
+    }
+
+    .today {
+      background: var(--today);
+      color: #000;
+      font-weight: 700
+    }
+
+    .selected {
+      background: var(--selected);
+      color: #000;
+      font-weight: 700
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding-bottom: 10px;
+    }
+
+    @media(max-width:600px) {
+      body {
+        padding: 10px
+      }
+
+      h1 {
+        font-size: 22px
+      }
+
+      .digital-clock {
+        font-size: 16px;
+        padding: 6px 10px
+      }
+
+      .profile img {
+        width: 50px;
+        height: 50px
+      }
+
+      .profile-name {
+        font-size: 11px
+      }
+
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 10px
+      }
+
+      .month {
+        padding: 8px;
+        border-radius: 12px
+      }
+
+      th,
+      td {
+        font-size: 10px;
+        padding: 3px 0
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="digital-clock" id="digitalClock"></div>
+
+  <div class="profile">
+    <a id="profileLink" href="https://syed-amin.github.io/portfolio-Syed-Amin/" target="_blank"
+      rel="noopener noreferrer">
+      <img src="img/1.jpg" alt="Your Profile">
+    </a>
+    <div class="profile-name">Syed Amin</div>
+  </div>
+
+  <header>
+    <h1>2025 Calendar</h1>
+    <p>Interactive design With Responsive</p>
+  </header>
+  <div class="today-display" id="todayDisplay"></div>
+  <div class="grid" id="monthsGrid"></div>
+
+  <div class="footer">Courtesy by Syed Amin, BSc in CSE at Metropolitan University</div>
+
+  <script>
+    const YEAR = 2025;
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const grid = document.getElementById('monthsGrid');
+    const todayDisplay = document.getElementById('todayDisplay');
+
+    const today = new Date();
+    todayDisplay.textContent = `Today: ${today.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`;
+
+    function createMonth(monthIndex) {
+      const month = document.createElement('section');
+      month.className = 'month';
+
+      const head = document.createElement('div');
+      head.className = 'month-head';
+      head.innerHTML = `<div class='m-name'>${monthNames[monthIndex]}</div><div class='m-year'>${YEAR}</div>`;
+      month.appendChild(head);
+
+      const table = document.createElement('table');
+      const thead = document.createElement('thead');
+      const trh = document.createElement('tr');
+      weekdays.forEach((w, i) => {
+        const th = document.createElement('th');
+        th.textContent = w;
+        if (i === 0 || i === 6) th.classList.add('weekend');
+        trh.appendChild(th);
+      });
+      thead.appendChild(trh);
+      table.appendChild(thead);
+
+      const tbody = document.createElement('tbody');
+      const firstDay = new Date(YEAR, monthIndex, 1).getDay();
+      const daysInMonth = new Date(YEAR, monthIndex + 1, 0).getDate();
+      let row = document.createElement('tr');
+
+      for (let i = 0; i < firstDay; i++) { row.appendChild(document.createElement('td')) }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const date = new Date(YEAR, monthIndex, d);
+        const td = document.createElement('td');
+        td.textContent = d;
+        if (date.getDay() === 0 || date.getDay() === 6) td.classList.add('weekend');
+        if (date.getFullYear() === today.getFullYear() && date.getMonth() === today.getMonth() && date.getDate() === today.getDate()) td.classList.add('today');
+
+        td.addEventListener('click', () => {
+          document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+          td.classList.add('selected');
+          todayDisplay.textContent = `Selected: ${new Date(YEAR, monthIndex, d).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`;
+        });
+
+        row.appendChild(td);
+        if (row.children.length === 7) { tbody.appendChild(row); row = document.createElement('tr') }
+      }
+      if (row.children.length > 0) tbody.appendChild(row);
+
+      table.appendChild(tbody);
+      month.appendChild(table);
+      return month;
+    }
+
+    for (let i = 0; i < 12; i++) grid.appendChild(createMonth(i));
+
+    function updateClock() {
+      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }));
+      let hours = now.getHours();
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+      const minutes = now.getMinutes().toString().padStart(2, '0');
+      const seconds = now.getSeconds().toString().padStart(2, '0');
+      document.getElementById('digitalClock').textContent = `${hours}:${minutes}:${seconds} ${ampm}`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+
+</html>
