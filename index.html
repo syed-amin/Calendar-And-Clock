@@ -7,13 +7,13 @@
 <meta name="description" content="Beautiful animated calendar: 2027 English calendar (2020–2030), বাংলা ক্যালেন্ডার, রমজান ক্যালেন্ডার ও ২০২৭ সালের সরকারি ছুটি। Created by Syed Amin Hussain.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>">
 <script>
-(function(){try{var t=localStorage.getItem('calTheme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+(function(){try{var t=localStorage.getItem('calTheme');if(t)document.documentElement.dataset.theme=t;var cd=localStorage.getItem('calClockDesign');if(cd)document.documentElement.dataset.clockDesign=cd;}catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="css/style.css?v=24">
+<link rel="stylesheet" href="css/style.css?v=25">
 </head>
 <body>
 <div class="bg-shapes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -35,12 +35,12 @@
     <p class="eyebrow">ALL-IN-ONE CALENDAR</p>
     <h1>Every day, <span class="grad">beautifully planned.</span></h1>
     <div class="clock-card">
-      <div class="clock-face" aria-hidden="true">
+      <div class="clock-face" id="clockFace" role="button" tabindex="0" title="Click clock to change design" aria-label="Analog clock. Click to change clock design" aria-haspopup="dialog">
         <svg class="clock-dial" viewBox="0 0 100 100" aria-hidden="true"><circle class="dial-inner-ring" cx="50" cy="50" r="39.5"/><line class="tick-h" x1="50.00" y1="8.00" x2="50.00" y2="2.00"/><line class="tick-m" x1="54.76" y1="4.75" x2="55.02" y2="2.26"/><line class="tick-m" x1="59.46" y1="5.49" x2="59.98" y2="3.05"/><line class="tick-m" x1="64.06" y1="6.73" x2="64.83" y2="4.35"/><line class="tick-m" x1="68.51" y1="8.43" x2="69.52" y2="6.15"/><line class="tick-h" x1="71.00" y1="13.63" x2="74.00" y2="8.43"/><line class="tick-m" x1="76.74" y1="13.19" x2="78.21" y2="11.17"/><line class="tick-m" x1="80.45" y1="16.19" x2="82.12" y2="14.33"/><line class="tick-m" x1="83.81" y1="19.55" x2="85.67" y2="17.88"/><line class="tick-m" x1="86.81" y1="23.26" x2="88.83" y2="21.79"/><line class="tick-h" x1="86.37" y1="29.00" x2="91.57" y2="26.00"/><line class="tick-m" x1="91.57" y1="31.49" x2="93.85" y2="30.48"/><line class="tick-m" x1="93.27" y1="35.94" x2="95.65" y2="35.17"/><line class="tick-m" x1="94.51" y1="40.54" x2="96.95" y2="40.02"/><line class="tick-m" x1="95.25" y1="45.24" x2="97.74" y2="44.98"/><line class="tick-h" x1="92.00" y1="50.00" x2="98.00" y2="50.00"/><line class="tick-m" x1="95.25" y1="54.76" x2="97.74" y2="55.02"/><line class="tick-m" x1="94.51" y1="59.46" x2="96.95" y2="59.98"/><line class="tick-m" x1="93.27" y1="64.06" x2="95.65" y2="64.83"/><line class="tick-m" x1="91.57" y1="68.51" x2="93.85" y2="69.52"/><line class="tick-h" x1="86.37" y1="71.00" x2="91.57" y2="74.00"/><line class="tick-m" x1="86.81" y1="76.74" x2="88.83" y2="78.21"/><line class="tick-m" x1="83.81" y1="80.45" x2="85.67" y2="82.12"/><line class="tick-m" x1="80.45" y1="83.81" x2="82.12" y2="85.67"/><line class="tick-m" x1="76.74" y1="86.81" x2="78.21" y2="88.83"/><line class="tick-h" x1="71.00" y1="86.37" x2="74.00" y2="91.57"/><line class="tick-m" x1="68.51" y1="91.57" x2="69.52" y2="93.85"/><line class="tick-m" x1="64.06" y1="93.27" x2="64.83" y2="95.65"/><line class="tick-m" x1="59.46" y1="94.51" x2="59.98" y2="96.95"/><line class="tick-m" x1="54.76" y1="95.25" x2="55.02" y2="97.74"/><line class="tick-h" x1="50.00" y1="92.00" x2="50.00" y2="98.00"/><line class="tick-m" x1="45.24" y1="95.25" x2="44.98" y2="97.74"/><line class="tick-m" x1="40.54" y1="94.51" x2="40.02" y2="96.95"/><line class="tick-m" x1="35.94" y1="93.27" x2="35.17" y2="95.65"/><line class="tick-m" x1="31.49" y1="91.57" x2="30.48" y2="93.85"/><line class="tick-h" x1="29.00" y1="86.37" x2="26.00" y2="91.57"/><line class="tick-m" x1="23.26" y1="86.81" x2="21.79" y2="88.83"/><line class="tick-m" x1="19.55" y1="83.81" x2="17.88" y2="85.67"/><line class="tick-m" x1="16.19" y1="80.45" x2="14.33" y2="82.12"/><line class="tick-m" x1="13.19" y1="76.74" x2="11.17" y2="78.21"/><line class="tick-h" x1="13.63" y1="71.00" x2="8.43" y2="74.00"/><line class="tick-m" x1="8.43" y1="68.51" x2="6.15" y2="69.52"/><line class="tick-m" x1="6.73" y1="64.06" x2="4.35" y2="64.83"/><line class="tick-m" x1="5.49" y1="59.46" x2="3.05" y2="59.98"/><line class="tick-m" x1="4.75" y1="54.76" x2="2.26" y2="55.02"/><line class="tick-h" x1="8.00" y1="50.00" x2="2.00" y2="50.00"/><line class="tick-m" x1="4.75" y1="45.24" x2="2.26" y2="44.98"/><line class="tick-m" x1="5.49" y1="40.54" x2="3.05" y2="40.02"/><line class="tick-m" x1="6.73" y1="35.94" x2="4.35" y2="35.17"/><line class="tick-m" x1="8.43" y1="31.49" x2="6.15" y2="30.48"/><line class="tick-h" x1="13.63" y1="29.00" x2="8.43" y2="26.00"/><line class="tick-m" x1="13.19" y1="23.26" x2="11.17" y2="21.79"/><line class="tick-m" x1="16.19" y1="19.55" x2="14.33" y2="17.88"/><line class="tick-m" x1="19.55" y1="16.19" x2="17.88" y2="14.33"/><line class="tick-m" x1="23.26" y1="13.19" x2="21.79" y2="11.17"/><line class="tick-h" x1="29.00" y1="13.63" x2="26.00" y2="8.43"/><line class="tick-m" x1="31.49" y1="8.43" x2="30.48" y2="6.15"/><line class="tick-m" x1="35.94" y1="6.73" x2="35.17" y2="4.35"/><line class="tick-m" x1="40.54" y1="5.49" x2="40.02" y2="3.05"/><line class="tick-m" x1="45.24" y1="4.75" x2="44.98" y2="2.26"/><text class="dial-num" x="67.25" y="20.12">1</text><text class="dial-num" x="79.88" y="32.75">2</text><text class="dial-num dial-num-main" x="84.50" y="50.00">3</text><text class="dial-num" x="79.88" y="67.25">4</text><text class="dial-num" x="67.25" y="79.88">5</text><text class="dial-num dial-num-main" x="50.00" y="84.50">6</text><text class="dial-num" x="32.75" y="79.88">7</text><text class="dial-num" x="20.12" y="67.25">8</text><text class="dial-num dial-num-main" x="15.50" y="50.00">9</text><text class="dial-num" x="20.12" y="32.75">10</text><text class="dial-num" x="32.75" y="20.12">11</text><text class="dial-num dial-num-main" x="50.00" y="15.50">12</text><text class="dial-brand" x="50" y="66">SYLHET</text></svg>
         <span class="hand hand-h" id="handH"></span>
         <span class="hand hand-m" id="handM"></span>
         <span class="hand hand-s" id="handS"></span>
-        <span class="clock-dot"></span>
+        <span class="clock-dot"></span><span class="clock-design-badge" aria-hidden="true"><i class="fa-solid fa-palette"></i></span>
       </div>
       <div class="clock-info">
         <div class="clock-time" id="bdClock">--:--:--</div>
@@ -149,6 +149,14 @@
   <p>© 2027 Calendar &amp; Clock · <strong>Created by Syed Amin Hussain</strong> · <a class="creator-img-link" href="https://syed-amin.github.io/" target="_blank" rel="noopener" title="Syed Amin Hussain — Portfolio"><img src="img/creator.svg" alt="Syed Amin Hussain"></a></p>
 </footer>
 
-<script src="js/app.js?v=24"></script>
+
+<div class="clock-picker-backdrop" id="clockPickerBackdrop" hidden>
+  <div class="clock-picker" role="dialog" aria-modal="true" aria-labelledby="clockPickerTitle">
+    <div class="clock-picker-head"><h3 id="clockPickerTitle">🕐 Clock Design</h3><button class="clock-picker-close" id="clockPickerClose" aria-label="Close clock design picker"><i class="fa-solid fa-xmark"></i></button></div>
+    <p class="clock-picker-sub">Choose your favourite clock style</p>
+    <div class="clock-design-grid" id="clockDesignGrid"></div>
+  </div>
+</div>
+<script src="js/app.js?v=25"></script>
 </body>
 </html>

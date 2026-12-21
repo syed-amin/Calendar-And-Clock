@@ -444,3 +444,63 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
 
 /* hide mouse dot over calendar boxes and text areas */
 (function(){const sel='.month-card,input,textarea,select,.sticky,.todo-item';addEventListener('pointermove',e=>{const hide=!!e.target.closest(sel);document.querySelectorAll('.mouse-dot2,.mouse-trail').forEach(el=>el.style.opacity=hide?'0':'')},{passive:true})})();
+
+/* ---------- v25: clock design picker ---------- */
+(function(){
+  const DESIGNS=[
+    {id:'classic',name:'Classic Teal'},
+    {id:'gold',name:'Royal Gold'},
+    {id:'midnight',name:'Midnight Blue'},
+    {id:'rose',name:'Rose Pink'},
+    {id:'emerald',name:'Emerald Green'},
+    {id:'minimal',name:'Minimal White'}
+  ];
+  const face=$('#clockFace'),backdrop=$('#clockPickerBackdrop'),grid=$('#clockDesignGrid'),closeBtn=$('#clockPickerClose');
+  if(!face||!backdrop||!grid)return;
+  let current='classic';
+  try{const saved=localStorage.getItem('calClockDesign');if(DESIGNS.some(d=>d.id===saved))current=saved;}catch(e){}
+  function apply(id,save){
+    current=id;
+    document.documentElement.dataset.clockDesign=id;
+    $$('.clock-design-option').forEach(o=>{
+      const sel=o.dataset.design===id;
+      o.classList.toggle('selected',sel);
+      o.setAttribute('aria-pressed',sel?'true':'false');
+    });
+    if(save){try{localStorage.setItem('calClockDesign',id);}catch(e){}}
+  }
+  DESIGNS.forEach((d,i)=>{
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='clock-design-option';btn.dataset.design=d.id;
+    btn.style.setProperty('--i',i);
+    btn.setAttribute('aria-label','Use '+d.name+' clock design');
+    btn.innerHTML=`<span class="mini-clock" data-design="${d.id}" aria-hidden="true"><span class="mh"></span><span class="mm"></span><span class="ms"></span><span class="md"></span></span><span>${d.name}</span>`;
+    btn.addEventListener('click',()=>{apply(d.id,true);closePicker();});
+    grid.appendChild(btn);
+  });
+  apply(current,false);
+  let lastFocus=null;
+  function openPicker(){
+    lastFocus=document.activeElement;
+    backdrop.hidden=false;
+    requestAnimationFrame(()=>backdrop.classList.add('open'));
+    document.body.style.overflow='hidden';
+    const sel=grid.querySelector('.clock-design-option.selected')||grid.querySelector('.clock-design-option');
+    if(sel)setTimeout(()=>sel.focus(),60);
+  }
+  function closePicker(){
+    backdrop.classList.remove('open');
+    document.body.style.overflow='';
+    setTimeout(()=>{backdrop.hidden=true;},300);
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  face.addEventListener('click',openPicker);
+  face.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();openPicker();}
+  });
+  closeBtn.addEventListener('click',closePicker);
+  backdrop.addEventListener('click',e=>{if(e.target===backdrop)closePicker();});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!backdrop.hidden)closePicker();
+  });
+})();
