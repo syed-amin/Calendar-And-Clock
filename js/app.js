@@ -405,3 +405,6 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
 
 /* gradient dot trail */
 (function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;let last=0;addEventListener('pointermove',e=>{const n=performance.now();if(n-last<26)return;last=n;const t=document.createElement('div');t.className='mouse-trail';const s=9+Math.random()*5;t.style.width=t.style.height=s+'px';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';t.style.opacity=.55;document.body.appendChild(t);setTimeout(()=>t.remove(),580)})})();
+
+/* hide mouse dot over calendar boxes and text areas */
+(function(){const sel='.month-card,input,textarea,select,.sticky,.todo-item';addEventListener('pointermove',e=>{const hide=!!e.target.closest(sel);document.querySelectorAll('.mouse-dot2,.mouse-trail').forEach(el=>el.style.opacity=hide?'0':'')},{passive:true})})();
