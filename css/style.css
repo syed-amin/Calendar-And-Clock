@@ -434,3 +434,7 @@ html[data-theme=light] .todo-form-row input[type=date]{color-scheme:light}
 .month-card:nth-child(3n+2):hover{border-color:rgba(245,158,11,.65);box-shadow:0 18px 42px rgba(245,158,11,.25),0 0 34px rgba(245,158,11,.20)}
 .month-card:nth-child(3n):hover{border-color:rgba(59,130,246,.65);box-shadow:0 18px 42px rgba(59,130,246,.25),0 0 34px rgba(59,130,246,.20)}
 }
+
+.creator-img-link{display:inline-flex;vertical-align:middle;margin-left:8px}
+.creator-img-link img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--accent,#14b8a6);transition:transform .3s ease,box-shadow .3s ease}
+.creator-img-link:hover img{transform:scale(1.12);box-shadow:0 6px 18px rgba(20,184,166,.45)}
