@@ -504,3 +504,6 @@ footer{border-top:none!important}
 
 /* v19 logo shifted right to marked box */
 @media(min-width:861px){.logo{margin-left:340px}}
+
+/* v20 date line light highlight */
+.clock-date{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:999px;background:rgba(20,184,166,.14);color:var(--accent,#14b8a6);font-weight:600}
