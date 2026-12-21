@@ -190,3 +190,35 @@ footer,main{position:relative;z-index:1}
   .bg-shapes{display:none}
   .clock-face,.days-grid span.today{animation:none}
 }
+
+/* ===== v4: animation alignment fix + static clock ===== */
+/* Root cause of the January/May shift: inner translateZ(26px/14px) depth on
+   titles/days projected left-column content outside its card, and grid-level
+   perspective skewed the entrance. Cards now stay flat inside, entrance ends
+   at transform:none, and tilt exists only while hovering. */
+.months-grid,.ramadan-grid,.holiday-list{perspective:none}
+.month-card,.roza-card,.holiday-card,.note-card{
+  transform-style:flat;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));
+  animation:cardIn3d .6s cubic-bezier(.22,.61,.36,1) backwards;
+  animation-delay:calc(var(--i,0)*45ms);
+}
+@keyframes cardIn3d{
+  from{opacity:0;transform:perspective(900px) translateY(20px) rotateX(16deg)}
+  to{opacity:1;transform:none}
+}
+/* no inner depth projection — titles/dates stay inside their card */
+.month-title,.roza-top,.holiday-date,.days-grid,.roza-row{transform:none;transition:none}
+@media(hover:hover) and (pointer:fine){
+  .month-title,.roza-top,.holiday-date,.days-grid,.roza-row{transform:none}
+  .days-grid span.day:hover{transform:scale(1.12)}
+}
+/* panel entrance also settles exactly in place */
+.panel.active{animation:panelIn .45s cubic-bezier(.22,.61,.36,1) backwards;transform:none}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* static clock: no float/sway, no tilt, no entrance offset */
+.clock-card{animation:none;transform:none;transform-style:flat}
+.clock-face{animation:none;transform:none;transform-style:flat}
+.clock-dot{transform:none}
+.hero{perspective:none}

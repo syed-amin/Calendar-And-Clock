@@ -180,11 +180,12 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
 (function(){
   if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const SEL='.month-card,.roza-card,.holiday-card,.note-card,.clock-card';
+  const SEL='.month-card,.roza-card,.holiday-card,.note-card';
   let current=null;
+  const reset=card=>{if(card){card.style.removeProperty('--rx');card.style.removeProperty('--ry');}};
   document.addEventListener('pointermove',e=>{
     const card=e.target.closest?e.target.closest(SEL):null;
-    if(current&&current!==card){current.style.setProperty('--rx','0deg');current.style.setProperty('--ry','0deg');}
+    if(current&&current!==card)reset(current);
     current=card;
     if(!card)return;
     const r=card.getBoundingClientRect();
@@ -192,7 +193,9 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
     card.style.setProperty('--ry',(x*10).toFixed(2)+'deg');
     card.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');
   },{passive:true});
-  document.addEventListener('pointerleave',()=>{
-    if(current){current.style.setProperty('--rx','0deg');current.style.setProperty('--ry','0deg');current=null;}
-  });
+  const clear=()=>{reset(current);current=null;};
+  document.addEventListener('pointerleave',clear);
+  document.addEventListener('pointercancel',clear);
+  document.addEventListener('mouseleave',clear);
+  window.addEventListener('blur',clear);
 })();
