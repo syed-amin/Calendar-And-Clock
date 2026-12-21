@@ -426,3 +426,11 @@ html[data-theme=light] .todo-form-row input[type=date]{color-scheme:light}
  .todo-form-row{flex-wrap:wrap}.todo-form-row select,.todo-form-row input[type=date]{flex:1 1 42%}
 }
 @media(prefers-reduced-motion:reduce){.note-hero,.note-hero::after,.sticky,.todo-item{animation:none}}
+
+/* v8 month hover soft colour glow */
+.month-card{transition:box-shadow .45s ease,border-color .45s ease,transform .45s cubic-bezier(.22,.61,.36,1)}
+@media(hover:hover) and (pointer:fine){
+.month-card:hover{border-color:rgba(20,184,166,.65);box-shadow:0 18px 42px rgba(20,184,166,.28),0 0 0 1px rgba(20,184,166,.25),0 0 34px rgba(20,184,166,.22)}
+.month-card:nth-child(3n+2):hover{border-color:rgba(245,158,11,.65);box-shadow:0 18px 42px rgba(245,158,11,.25),0 0 34px rgba(245,158,11,.20)}
+.month-card:nth-child(3n):hover{border-color:rgba(59,130,246,.65);box-shadow:0 18px 42px rgba(59,130,246,.25),0 0 34px rgba(59,130,246,.20)}
+}
