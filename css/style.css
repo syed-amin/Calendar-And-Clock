@@ -1,138 +1,106 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#0b0a1a;--bg2:#14122b;--card:rgba(255,255,255,.05);--card-solid:#1a1836;
-  --text:#f2f0ff;--muted:#a7a3c9;--border:rgba(255,255,255,.1);
-  --purple:#8b5cf6;--pink:#ec4899;--cyan:#22d3ee;--green:#34d399;--amber:#fbbf24;--red:#fb7185;
-  --grad:linear-gradient(120deg,#8b5cf6,#ec4899 55%,#22d3ee);
-  --shadow:0 18px 40px rgba(0,0,0,.45);
+  --bg:#0f172a;--card:#1e293b;--card-solid:#1e293b;--card-hover:#243349;
+  --text:#f1f5f9;--muted:#94a3b8;--border:#334155;
+  --accent:#14b8a6;--accent-dark:#0f766e;--accent-soft:rgba(20,184,166,.14);
+  --amber:#fbbf24;--red:#f87171;
+  --shadow:0 10px 28px rgba(0,0,0,.32);
 }
 html[data-theme="light"]{
-  --bg:#f3f1ff;--bg2:#e9e5ff;--card:rgba(255,255,255,.75);--card-solid:#ffffff;
-  --text:#1d1a3a;--muted:#5d5885;--border:rgba(90,70,180,.16);
-  --shadow:0 18px 40px rgba(90,70,180,.16);
+  --bg:#f8fafc;--card:#ffffff;--card-solid:#ffffff;--card-hover:#f1f5f9;
+  --text:#0f172a;--muted:#64748b;--border:#e2e8f0;
+  --accent:#0f766e;--accent-dark:#0f766e;--accent-soft:#ccfbf1;
+  --amber:#d97706;--red:#dc2626;
+  --shadow:0 10px 28px rgba(15,23,42,.08);
 }
 html{scroll-behavior:smooth}
-body{font-family:Inter,"Hind Siliguri","Noto Sans Bengali",sans-serif;background:radial-gradient(1000px 600px at 15% -5%,rgba(139,92,246,.28),transparent 60%),radial-gradient(900px 600px at 90% 10%,rgba(34,211,238,.18),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
+body{font-family:Inter,"Hind Siliguri","Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .35s,color .35s}
 .bn{font-family:"Hind Siliguri","Noto Sans Bengali",Inter,sans-serif}
 h1,h2,.logo,.clock-time{font-family:Sora,"Hind Siliguri",sans-serif}
-a{color:var(--cyan)}
+a{color:var(--accent)}
 button{font-family:inherit;cursor:pointer}
 
-/* background */
-.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:orbFloat 14s ease-in-out infinite alternate}
-.o1{width:420px;height:420px;background:#7c3aed;top:-140px;left:-120px}
-.o2{width:360px;height:360px;background:#db2777;top:35%;right:-160px;animation-delay:-5s}
-.o3{width:300px;height:300px;background:#0891b2;bottom:-120px;left:30%;animation-delay:-9s}
-@keyframes orbFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(50px) scale(1.12)}}
-.bg-shapes{position:fixed;inset:0;pointer-events:none;z-index:0}
-.bg-shapes span{position:absolute;font-size:1.6rem;opacity:.13;animation:shapeFloat 11s ease-in-out infinite alternate}
-.bg-shapes span:nth-child(1){top:14%;left:4%}
-.bg-shapes span:nth-child(2){top:22%;right:6%;animation-delay:-3s}
-.bg-shapes span:nth-child(3){top:55%;left:2.5%;animation-delay:-6s}
-.bg-shapes span:nth-child(4){top:68%;right:4%;animation-delay:-2s}
-.bg-shapes span:nth-child(5){top:85%;left:8%;animation-delay:-8s}
-.bg-shapes span:nth-child(6){top:42%;right:2%;animation-delay:-5s}
-@keyframes shapeFloat{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-34px) rotate(10deg)}}
-
 /* nav */
-.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:1rem;padding:.65rem 1.4rem;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:1rem;padding:.65rem 1.4rem;background:var(--bg);border-bottom:1px solid var(--border);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.25rem;color:var(--text);text-decoration:none;white-space:nowrap}
-.logo em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo-mark{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:1rem;box-shadow:0 8px 20px rgba(236,72,153,.45);animation:logoPulse 3s ease-in-out infinite}
-@keyframes logoPulse{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.06)}}
+.logo em{font-style:normal;color:var(--accent)}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--accent-dark);display:grid;place-items:center;color:#fff;font-size:1rem}
 .tabs{display:flex;gap:.35rem;margin-inline:auto;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:.3rem;flex-wrap:wrap;justify-content:center}
-.tab{border:0;background:transparent;color:var(--muted);padding:.55rem 1.05rem;border-radius:999px;font-weight:600;font-size:.95rem;display:flex;gap:.45rem;align-items:center;transition:.3s}
-.tab:hover{color:var(--text);transform:translateY(-1px)}
-.tab.active{background:var(--grad);color:#fff;box-shadow:0 8px 22px rgba(139,92,246,.5)}
-.theme-toggle{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--amber);font-size:1.05rem;transition:.3s}
-.theme-toggle:hover{transform:rotate(24deg) scale(1.08)}
+.tab{border:0;background:transparent;color:var(--muted);padding:.55rem 1.05rem;border-radius:999px;font-weight:600;font-size:.95rem;display:flex;gap:.45rem;align-items:center;transition:background .25s,color .25s}
+.tab:hover{color:var(--text);background:var(--accent-soft)}
+.tab.active{background:var(--accent-dark);color:#fff}
+.theme-toggle{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--amber);font-size:1.05rem;transition:transform .25s,background .25s}
+.theme-toggle:hover{transform:rotate(20deg);background:var(--card-hover)}
 
 main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:1.6rem 1.2rem 3rem}
-.hero{text-align:center;padding:1rem 0 1.8rem;animation:fadeUp .7s both}
-.eyebrow{letter-spacing:.32em;font-size:.72rem;font-weight:700;color:var(--pink);animation:eyebrowPulse 2.6s ease-in-out infinite}
-@keyframes eyebrowPulse{0%,100%{opacity:.65}50%{opacity:1}}
+.hero{text-align:center;padding:1rem 0 1.8rem;animation:fadeUp .6s both}
+.eyebrow{letter-spacing:.32em;font-size:.72rem;font-weight:700;color:var(--accent)}
 .hero h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;margin:.5rem 0 1.3rem;line-height:1.12}
-.grad{background:linear-gradient(120deg,#a78bfa,#ec4899,#22d3ee,#a78bfa);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradFlow 5s linear infinite}
-@keyframes gradFlow{to{background-position:220% 0}}
-.clock-card{display:inline-flex;align-items:center;gap:1.3rem;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:1rem 1.7rem 1rem 1.2rem;box-shadow:var(--shadow);backdrop-filter:blur(12px);animation:fadeUp .7s .12s both}
-.clock-face{position:relative;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),transparent 55%),var(--card-solid);border:3px solid transparent;background-clip:padding-box;box-shadow:0 0 0 2px rgba(139,92,246,.55),inset 0 0 18px rgba(0,0,0,.25);flex:none}
+.grad{color:var(--accent)}
+.clock-card{display:inline-flex;align-items:center;gap:1.3rem;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1rem 1.7rem 1rem 1.2rem;box-shadow:var(--shadow);animation:fadeUp .6s .1s both}
+.clock-face{position:relative;width:92px;height:92px;border-radius:50%;background:var(--card-solid);border:3px solid var(--accent);flex:none}
 .hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:99px}
-.hand-h{width:6px;height:24px;margin-left:-3px;background:var(--purple)}
-.hand-m{width:4px;height:34px;margin-left:-2px;background:var(--pink)}
-.hand-s{width:2px;height:40px;margin-left:-1px;background:var(--cyan)}
-.clock-dot{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--grad)}
+.hand-h{width:6px;height:24px;margin-left:-3px;background:var(--text)}
+.hand-m{width:4px;height:34px;margin-left:-2px;background:var(--accent)}
+.hand-s{width:2px;height:40px;margin-left:-1px;background:var(--red)}
+.clock-dot{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--accent-dark)}
 .clock-info{text-align:left}
 .clock-time{font-size:2.1rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05}
 .clock-date{color:var(--muted);font-weight:600;margin-top:.2rem}
-.clock-bn{color:var(--cyan);font-weight:600}
+.clock-bn{color:var(--accent);font-weight:600}
 
 .panel{display:none}
-.panel.active{display:block;animation:panelIn .55s cubic-bezier(.22,.61,.36,1) both}
-@keyframes panelIn{from{opacity:0;transform:translateY(22px) scale(.99)}to{opacity:1;transform:none}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.panel.active{display:block;animation:panelIn .5s cubic-bezier(.22,.61,.36,1) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem}
 .panel-head h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:800}
-.panel-head h2 i{color:var(--pink)}
-.badge{background:var(--grad);color:#fff;font-weight:700;padding:.4rem 1rem;border-radius:999px;font-size:.9rem;box-shadow:0 8px 20px rgba(236,72,153,.4)}
+.panel-head h2 i{color:var(--accent)}
+.badge{background:var(--accent-dark);color:#fff;font-weight:700;padding:.4rem 1rem;border-radius:999px;font-size:.9rem}
 .hint{color:var(--muted);margin-bottom:1.3rem}
 .year-picker{display:flex;align-items:center;gap:.5rem}
-.year-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);transition:.25s}
-.year-btn:hover{background:var(--purple);color:#fff;transform:translateY(-2px)}
-.year-picker select{font-family:Sora,sans-serif;font-size:1.15rem;font-weight:800;padding:.55rem 1rem;border-radius:12px;border:1px solid var(--border);background:var(--card-solid);color:var(--text);cursor:pointer}
+.year-btn{width:42px;height:42px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);transition:background .25s,color .25s}
+.year-btn:hover{background:var(--accent-dark);color:#fff}
+.year-picker select{font-family:Sora,sans-serif;font-size:1.15rem;font-weight:800;padding:.55rem 1rem;border-radius:10px;border:1px solid var(--border);background:var(--card-solid);color:var(--text);cursor:pointer}
 
-.months-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:1.1rem}
-.month-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.05rem 1.1rem 1.15rem;box-shadow:var(--shadow);backdrop-filter:blur(10px);transition:transform .35s,box-shadow .35s;animation:cardIn .6s both;animation-delay:calc(var(--i)*55ms);cursor:pointer;position:relative;overflow:hidden}
-.month-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--grad);background-size:220% 100%;animation:gradFlow 6s linear infinite}
-.month-card:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 26px 50px rgba(139,92,246,.35)}
-@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+.months-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:1.1rem;margin-top:1rem}
+.month-card{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:16px;padding:1.05rem 1.1rem 1.15rem;box-shadow:var(--shadow);transition:transform .3s,border-color .3s;animation:cardIn .55s both;animation-delay:calc(var(--i)*45ms)}
+.month-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .month-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.7rem}
 .month-title h3{font-size:1.18rem;font-weight:800;font-family:Sora,"Hind Siliguri",sans-serif}
 .month-title small{color:var(--muted);font-weight:600}
 .week-row,.days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
 .week-row span{font-size:.68rem;font-weight:700;color:var(--muted);padding:.25rem 0;text-transform:uppercase}
 .week-row span.wknd{color:var(--red)}
-.days-grid span{padding:.34rem 0;border-radius:9px;font-size:.88rem;font-weight:500;font-variant-numeric:tabular-nums;transition:.2s}
-.days-grid span.day:hover{background:rgba(139,92,246,.28);transform:scale(1.14)}
+.days-grid span{padding:.34rem 0;border-radius:8px;font-size:.88rem;font-weight:500;font-variant-numeric:tabular-nums;transition:background .2s}
+.days-grid span.day:hover{background:var(--accent-soft)}
 .days-grid span.wknd{color:var(--red);font-weight:700}
-.days-grid span.today{background:var(--grad);color:#fff;font-weight:800;box-shadow:0 6px 16px rgba(236,72,153,.55);animation:todayPulse 1.8s ease-in-out infinite}
-@keyframes todayPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+.days-grid span.today{background:var(--accent-dark);color:#fff;font-weight:800}
 .days-grid span.empty{visibility:hidden}
 .month-foot{margin-top:.65rem;font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between}
 
-/* ramadan */
+/* ramadan — design kept as before */
 .ramadan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1rem}
 .roza-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1rem;box-shadow:var(--shadow);animation:cardIn .6s both;animation-delay:calc(var(--i)*40ms);transition:transform .3s;position:relative;overflow:hidden}
 .roza-card:hover{transform:translateY(-5px)}
 .roza-card.special{border-color:rgba(251,191,36,.65);background:linear-gradient(160deg,rgba(251,191,36,.16),var(--card))}
 .roza-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.55rem}
-.roza-num{font-family:Sora,"Hind Siliguri",sans-serif;font-weight:800;font-size:1.05rem;background:var(--grad);color:#fff;padding:.25rem .8rem;border-radius:999px}
+.roza-num{font-family:Sora,"Hind Siliguri",sans-serif;font-weight:800;font-size:1.05rem;background:linear-gradient(120deg,#8b5cf6,#ec4899 55%,#22d3ee);color:#fff;padding:.25rem .8rem;border-radius:999px}
 .roza-date{color:var(--muted);font-weight:600;font-size:.9rem}
 .roza-row{display:flex;justify-content:space-between;padding:.42rem .2rem;border-top:1px dashed var(--border);font-weight:600}
 .roza-row b{font-variant-numeric:tabular-nums}
 .roza-tag{margin-top:.5rem;display:inline-block;background:rgba(251,191,36,.22);color:var(--amber);font-weight:700;font-size:.8rem;padding:.22rem .7rem;border-radius:999px}
-.note-card{margin-top:1.4rem;background:var(--card);border:1px solid var(--border);border-left:5px solid var(--amber);border-radius:16px;padding:1rem 1.2rem;line-height:1.75;box-shadow:var(--shadow)}
+.note-card{margin-top:1.4rem;background:var(--card);border:1px solid var(--border);border-left:5px solid var(--amber);border-radius:14px;padding:1rem 1.2rem;line-height:1.75;box-shadow:var(--shadow)}
 
 /* holidays */
 .holiday-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1rem}
-.holiday-card{display:flex;gap:1rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:.95rem 1.1rem;box-shadow:var(--shadow);animation:cardIn .6s both;animation-delay:calc(var(--i)*45ms);transition:transform .3s}
-.holiday-card:hover{transform:translateY(-4px) translateX(3px)}
-.holiday-date{flex:none;width:74px;text-align:center;background:var(--grad);color:#fff;border-radius:14px;padding:.55rem .2rem;font-weight:800;line-height:1.25;box-shadow:0 10px 22px rgba(139,92,246,.45)}
+.holiday-card{display:flex;gap:1rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:.95rem 1.1rem;box-shadow:var(--shadow);animation:cardIn .55s both;animation-delay:calc(var(--i)*40ms);transition:transform .3s,border-color .3s}
+.holiday-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.holiday-date{flex:none;width:74px;text-align:center;background:var(--accent-dark);color:#fff;border-radius:12px;padding:.55rem .2rem;font-weight:800;line-height:1.25}
 .holiday-date small{display:block;font-weight:600;font-size:.78rem;opacity:.92}
 .holiday-card h3{font-size:1.08rem;font-weight:700}
 .holiday-card p{color:var(--muted);font-size:.9rem}
-
-/* modal */
-.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:1rem}
-.modal[hidden]{display:none}
-.modal-backdrop{position:absolute;inset:0;background:rgba(5,4,20,.68);backdrop-filter:blur(8px);animation:fadeIn .3s both}
-@keyframes fadeIn{from{opacity:0}}
-.modal-card{position:relative;width:min(560px,94vw);background:var(--card-solid);border:1px solid var(--border);border-radius:26px;padding:1.6rem;box-shadow:0 40px 90px rgba(0,0,0,.6);animation:modalPop .45s cubic-bezier(.2,1.4,.4,1) both;max-height:92vh;overflow:auto}
-@keyframes modalPop{from{opacity:0;transform:scale(.82) translateY(30px) rotateX(10deg)}to{opacity:1;transform:none}}
-.modal-close{position:absolute;top:.9rem;right:.9rem;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1rem;transition:.25s;z-index:2}
-.modal-close:hover{background:var(--red);color:#fff;transform:rotate(90deg)}
-.modal-card .month-card{cursor:default;animation:none}
-.modal-card .days-grid span{padding:.62rem 0;font-size:1.02rem}
 
 footer{position:relative;z-index:1;text-align:center;padding:1.6rem 1rem 2.2rem;color:var(--muted);border-top:1px solid var(--border)}
 footer strong{color:var(--text)}

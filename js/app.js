@@ -57,7 +57,7 @@ function monthCardHTML(year,month,i){
     const cls=['day',wd===5||wd===6?'wknd':'',(now.y===year&&now.m===month+1&&now.d===d)?'today':''].join(' ').trim();
     cells+=`<span class="${cls}">${d}</span>`;
   }
-  return `<article class="month-card" style="--i:${i}" data-year="${year}" data-month="${month}" title="Click to zoom">
+  return `<article class="month-card" style="--i:${i}" data-year="${year}" data-month="${month}">
     <div class="month-title"><h3>${MONTHS[month]}</h3><small>${year}</small></div>
     <div class="week-row">${WEEK.map((w,j)=>`<span class="${j===5||j===6?'wknd':''}">${w}</span>`).join('')}</div>
     <div class="days-grid">${cells}</div>
@@ -75,21 +75,11 @@ function renderYear(year){
   yearSelect.value=year;
   $('#calYearTitle').textContent=year;
   $('#monthsGrid').innerHTML=MONTHS.map((_,m)=>monthCardHTML(year,m,m)).join('');
-  $$('#monthsGrid .month-card').forEach(card=>card.addEventListener('click',()=>{
-    openModal(monthCardHTML(+card.dataset.year,+card.dataset.month,0));
-  }));
 }
 yearSelect.addEventListener('change',()=>renderYear(+yearSelect.value));
 $('#yearPrev').addEventListener('click',()=>renderYear(+yearSelect.value-1));
 $('#yearNext').addEventListener('click',()=>renderYear(+yearSelect.value+1));
 renderYear(2027);
-
-/* ---------- modal ---------- */
-function openModal(html){$('#modalContent').innerHTML=html;$('#monthModal').hidden=false;document.body.style.overflow='hidden';}
-function closeModal(){$('#monthModal').hidden=true;document.body.style.overflow='';}
-$('#modalClose').addEventListener('click',closeModal);
-$('#modalBackdrop').addEventListener('click',closeModal);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 
 /* ---------- Bangla calendar 2027 (Boishakh 1434 – Choitro 1434) ---------- */
 /* Revised BD calendar fixed Gregorian start dates */
