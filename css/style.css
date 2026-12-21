@@ -644,3 +644,5 @@ html[data-theme="light"]:not([data-clock-design]) .clock-face,html[data-theme="l
 @media(prefers-reduced-motion:reduce){.clock-face,.clock-picker,.clock-picker-backdrop,.clock-design-option{transition:none}.clock-picker-backdrop.open .clock-design-option{animation:none;opacity:1;transform:none}}
 
 .clock-time{font-family:Orbitron,Sora,sans-serif!important;letter-spacing:.04em}
+
+.clock-time{font-family:Sora,Inter,sans-serif!important;letter-spacing:0}
