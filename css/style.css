@@ -707,3 +707,9 @@ html[data-theme="light"] .clock-picker{box-shadow:0 30px 70px rgba(15,23,42,.28)
   .clock-picker::before,.clock-picker-head h3,.clock-design-option.selected,.clock-design-option.selected::after{animation:none}
   .clock-picker-backdrop.open .clock-design-option{animation:none;opacity:1;transform:none}
   .mini-clock,.clock-design-option{transition:none}}
+
+/* v30 clock box fixed size */
+.clock-card{width:min(560px,100%)}
+.clock-time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock-date{white-space:nowrap}
+@media(max-width:560px){.clock-card{width:100%}.clock-time{font-size:clamp(1.5rem,7vw,2rem)}.clock-date{font-size:.82rem}}
