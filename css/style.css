@@ -465,3 +465,10 @@ html,body{min-height:100%}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 main{flex:1 0 auto;width:100%}
 footer{flex-shrink:0;margin-top:auto}
+
+/* v14 mouse: gradient dot trail only, no big ring */
+.mouse-ring{display:none!important}
+.mouse-dot2{width:14px;height:14px;background:linear-gradient(135deg,#ec4899,#a855f7,#14b8a6);box-shadow:none}
+.mouse-trail{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);background:linear-gradient(135deg,#ec4899,#a855f7,#14b8a6);animation:trailFade .55s ease-out forwards}
+@keyframes trailFade{to{opacity:0;transform:translate(-50%,-50%) scale(.25)}}
+@media(hover:none),(pointer:coarse){.mouse-trail{display:none}}

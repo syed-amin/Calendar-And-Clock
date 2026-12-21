@@ -362,3 +362,6 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
 
 /* simple mouse ring */
 (function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const r=document.createElement('div');r.className='mouse-ring';const d=document.createElement('div');d.className='mouse-dot2';document.body.append(r,d);let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;d.style.left=x+'px';d.style.top=y+'px';r.classList.toggle('big',!!e.target.closest('a,button,.month-card,.sticky,.tab,input,select,textarea'))});(function loop(){rx+=(x-rx)*.16;ry+=(y-ry)*.16;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(loop)})()})();
+
+/* gradient dot trail */
+(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;let last=0;addEventListener('pointermove',e=>{const n=performance.now();if(n-last<26)return;last=n;const t=document.createElement('div');t.className='mouse-trail';const s=9+Math.random()*5;t.style.width=t.style.height=s+'px';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';t.style.opacity=.55;document.body.appendChild(t);setTimeout(()=>t.remove(),580)})})();
