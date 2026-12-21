@@ -1,340 +1,117 @@
-<!doctype html>
-<html lang="en">
-
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <title>Beautiful Calendar — 2025</title>
-  <link rel="shortcut icon" href="img/1.webp" type="image/x-icon">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    :root {
-      --bg1: #0f1724;
-      --bg2: #1e293b;
-      --accent1: #7c3aed;
-      --accent2: #06b6d4;
-      --text-light: #e2e8f0;
-      --muted: rgba(255, 255, 255, 0.65);
-      --today: #facc15;
-      --selected: #22d3ee;
-      font-family: 'Poppins', sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0
-    }
-
-    body {
-      min-height: 100vh;
-      background: linear-gradient(120deg, var(--bg1), var(--bg2));
-      color: var(--text-light);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      position: relative;
-    }
-
-    header {
-      text-align: center;
-      width: 100%
-    }
-
-    h1 {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -1px;
-      background: linear-gradient(90deg, var(--accent1), var(--accent2));
-      -webkit-background-clip: text;
-      color: transparent
-    }
-
-    p {
-      color: var(--muted);
-      margin-top: 4px;
-      font-size: 14px
-    }
-
-    .today-display {
-      font-size: 16px;
-      color: #fcd34d;
-      font-weight: 600;
-      text-align: center;
-      margin-bottom: 10px;
-      word-wrap: break-word;
-    }
-
-    .digital-clock {
-      position: absolute;
-      top: 15px;
-      right: 15px;
-      font-size: 18px;
-      font-weight: 700;
-      color: #fcd34d;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-family: 'Poppins', sans-serif;
-      text-align: center;
-    }
-
-    .profile {
-      position: absolute;
-      top: 15px;
-      left: 15px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .profile img {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      border: 2px solid var(--accent1);
-      display: block;
-    }
-
-    .profile-name {
-      font-weight: 700;
-      font-size: 12px;
-      color: var(--text-light);
-      margin-top: 4px;
-      text-align: center;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-      width: 100%;
-      max-width: 1000px;
-    }
-
-    .month {
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(10px);
-      border-radius: 15px;
-      padding: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-      transition: transform .3s ease, box-shadow .3s ease;
-    }
-
-    .month:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5)
-    }
-
-    .month-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px
-    }
-
-    .m-name {
-      font-weight: 700;
-      font-size: 14px
-    }
-
-    .m-year {
-      font-size: 10px;
-      color: var(--muted)
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: center
-    }
-
-    th {
-      font-size: 10px;
-      color: var(--muted);
-      padding: 4px 0
-    }
-
-    td {
-      padding: 4px 0;
-      cursor: pointer;
-      border-radius: 6px;
-      transition: background .2s;
-      font-size: 12px
-    }
-
-    td:hover {
-      background: rgba(255, 255, 255, 0.08)
-    }
-
-    .weekend {
-      color: #fb7185;
-      font-weight: 600
-    }
-
-    .today {
-      background: var(--today);
-      color: #000;
-      font-weight: 700
-    }
-
-    .selected {
-      background: var(--selected);
-      color: #000;
-      font-weight: 700
-    }
-
-    .footer {
-      margin-top: 20px;
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-      padding-bottom: 10px;
-    }
-
-    @media(max-width:600px) {
-      body {
-        padding: 10px
-      }
-
-      h1 {
-        font-size: 22px
-      }
-
-      .digital-clock {
-        font-size: 16px;
-        padding: 6px 10px
-      }
-
-      .profile img {
-        width: 50px;
-        height: 50px
-      }
-
-      .profile-name {
-        font-size: 11px
-      }
-
-      .grid {
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 10px
-      }
-
-      .month {
-        padding: 8px;
-        border-radius: 12px
-      }
-
-      th,
-      td {
-        font-size: 10px;
-        padding: 3px 0
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendar &amp; Clock — 2027 Calendar, বাংলা ক্যালেন্ডার, রমজান ও সরকারি ছুটি</title>
+<meta name="description" content="Beautiful animated calendar: 2027 English calendar (2020–2030), বাংলা ক্যালেন্ডার, রমজান ক্যালেন্ডার ও ২০২৭ সালের সরকারি ছুটি। Created by Syed Amin Hussain.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>">
+<script>
+(function(){try{var t=localStorage.getItem('calTheme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css?v=1">
 </head>
-
 <body>
+<div class="bg-orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+<div class="bg-shapes" aria-hidden="true"><span>📅</span><span>🕐</span><span>🌙</span><span>⭐</span><span>🗓️</span><span>⏰</span></div>
 
-  <div class="digital-clock" id="digitalClock"></div>
+<header class="nav">
+  <a class="logo" href="#"><span class="logo-mark"><i class="fa-solid fa-calendar-days"></i></span>Calendar <em>&amp; Clock</em></a>
+  <nav class="tabs" role="tablist" aria-label="Calendar sections">
+    <button class="tab active" data-tab="calendar" role="tab"><i class="fa-solid fa-calendar-days"></i><span>Calendar</span></button>
+    <button class="tab bn" data-tab="bangla" role="tab"><i class="fa-solid fa-language"></i><span>বাংলা ক্যালেন্ডার</span></button>
+    <button class="tab bn" data-tab="ramadan" role="tab"><i class="fa-solid fa-moon"></i><span>রমজান ক্যালেন্ডার</span></button>
+    <button class="tab bn" data-tab="holidays" role="tab"><i class="fa-solid fa-umbrella-beach"></i><span>সরকারি ছুটি</span></button>
+  </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark / light mode" title="Dark / Light mode"><i class="fa-solid fa-sun"></i></button>
+</header>
 
-  <div class="profile">
-    <a id="profileLink" href="https://syed-amin.github.io/portfolio-Syed-Amin/" target="_blank"
-      rel="noopener noreferrer">
-      <img src="img/1.jpg" alt="Your Profile">
-    </a>
-    <div class="profile-name">Syed Amin</div>
+<main>
+  <section class="hero">
+    <p class="eyebrow">✦ ALL-IN-ONE CALENDAR ✦</p>
+    <h1>Every day, <span class="grad">beautifully planned.</span></h1>
+    <div class="clock-card">
+      <div class="clock-face" aria-hidden="true">
+        <span class="hand hand-h" id="handH"></span>
+        <span class="hand hand-m" id="handM"></span>
+        <span class="hand hand-s" id="handS"></span>
+        <span class="clock-dot"></span>
+      </div>
+      <div class="clock-info">
+        <div class="clock-time" id="bdClock">--:--:--</div>
+        <div class="clock-date" id="bdDate">Bangladesh Time · Dhaka</div>
+        <div class="clock-bn bn" id="bdDateBn"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGLISH CALENDAR -->
+  <section class="panel active" id="panel-calendar">
+    <div class="panel-head">
+      <h2><i class="fa-solid fa-calendar-days"></i> <span id="calYearTitle">2027</span> Calendar</h2>
+      <div class="year-picker">
+        <button class="year-btn" id="yearPrev" aria-label="Previous year"><i class="fa-solid fa-chevron-left"></i></button>
+        <select id="yearSelect" aria-label="Select year 2020 to 2030"></select>
+        <button class="year-btn" id="yearNext" aria-label="Next year"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <p class="hint">Pick any year from <strong>2020 – 2030</strong> · Friday &amp; Saturday are weekend · Click a month to zoom</p>
+    <div class="months-grid" id="monthsGrid"></div>
+  </section>
+
+  <!-- BANGLA CALENDAR -->
+  <section class="panel bn" id="panel-bangla">
+    <div class="panel-head">
+      <h2><i class="fa-solid fa-language"></i> বাংলা ক্যালেন্ডার ২০২৭</h2>
+      <span class="badge">বঙ্গাব্দ ১৪৩৩–১৪৩৪</span>
+    </div>
+    <p class="hint">শুধুমাত্র ২০২৭ সালের বাংলা মাসের ক্যালেন্ডার — সংশোধিত বাংলা পঞ্জিকা অনুযায়ী (১ বৈশাখ = ১৪ এপ্রিল)। শুক্র ও শনিবার সাপ্তাহিক ছুটি।</p>
+    <div class="months-grid" id="banglaGrid"></div>
+  </section>
+
+  <!-- RAMADAN -->
+  <section class="panel bn" id="panel-ramadan">
+    <div class="panel-head">
+      <h2><i class="fa-solid fa-moon"></i> রমজান ক্যালেন্ডার ২০২৭</h2>
+      <span class="badge">৩০ রোজা · ঢাকা</span>
+    </div>
+    <p class="hint">১ম রোজা সম্ভাব্য <strong>৯ ফেব্রুয়ারি ২০২৭</strong>, ৩০তম রোজা <strong>১০ মার্চ ২০২৭</strong>। সেহরির শেষ সময় ও ইফতারের সময় ঢাকার জন্য আনুমানিক — চাঁদ দেখার উপর নির্ভরশীল।</p>
+    <div class="ramadan-grid" id="ramadanGrid"></div>
+    <div class="note-card">
+      <p>🌙 <strong>জুমাতুল বিদা:</strong> ৫ মার্চ ২০২৭ (শুক্রবার) &nbsp;·&nbsp; ✨ <strong>শব-ই-কদরের রাত:</strong> ৬/৭ মার্চ ২০২৭</p>
+      <p>🎉 <strong>ঈদুল ফিতর:</strong> ৩০ রোজার হিসেবে সম্ভাব্য ১১ মার্চ ২০২৭। তবে সরকারি ছুটির তালিকায় ঈদ ১০ মার্চ ধরা হয়েছে — প্রকৃত তারিখ চাঁদ দেখার উপর নির্ভরশীল।</p>
+    </div>
+  </section>
+
+  <!-- HOLIDAYS -->
+  <section class="panel bn" id="panel-holidays">
+    <div class="panel-head">
+      <h2><i class="fa-solid fa-umbrella-beach"></i> সরকারি ছুটি ২০২৭</h2>
+      <span class="badge" id="holidayCount"></span>
+    </div>
+    <p class="hint">শুধুমাত্র ২০২৭ সালের বাংলাদেশের সরকারি ছুটির তালিকা (সরকারি প্রজ্ঞাপন, ৫ নভেম্বর ২০২৬)।</p>
+    <div class="holiday-list" id="holidayList"></div>
+    <div class="note-card"><p>* চিহ্নিত ছুটিগুলো চাঁদ দেখার উপর নির্ভরশীল — তারিখ একদিন এদিক-ওদিক হতে পারে।</p></div>
+  </section>
+</main>
+
+<!-- Month zoom modal -->
+<div class="modal" id="monthModal" hidden>
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div id="modalContent"></div>
   </div>
+</div>
 
-  <header>
-    <h1>2025 Calendar</h1>
-    <p>Interactive design With Responsive</p>
-  </header>
-  <div class="today-display" id="todayDisplay"></div>
-  <div class="grid" id="monthsGrid"></div>
+<footer>
+  <p>© 2027 Calendar &amp; Clock · <strong>Created by Syed Amin Hussain</strong> · <a href="https://syed-amin.github.io/" target="_blank" rel="noopener">syed-amin.github.io</a></p>
+</footer>
 
-  <div class="footer">Courtesy by Syed Amin, BSc in CSE at Metropolitan University</div>
-
-  <script>
-    const YEAR = 2025;
-    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    const grid = document.getElementById('monthsGrid');
-    const todayDisplay = document.getElementById('todayDisplay');
-
-    const today = new Date();
-    todayDisplay.textContent = `Today: ${today.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`;
-
-    function createMonth(monthIndex) {
-      const month = document.createElement('section');
-      month.className = 'month';
-
-      const head = document.createElement('div');
-      head.className = 'month-head';
-      head.innerHTML = `<div class='m-name'>${monthNames[monthIndex]}</div><div class='m-year'>${YEAR}</div>`;
-      month.appendChild(head);
-
-      const table = document.createElement('table');
-      const thead = document.createElement('thead');
-      const trh = document.createElement('tr');
-      weekdays.forEach((w, i) => {
-        const th = document.createElement('th');
-        th.textContent = w;
-        if (i === 0 || i === 6) th.classList.add('weekend');
-        trh.appendChild(th);
-      });
-      thead.appendChild(trh);
-      table.appendChild(thead);
-
-      const tbody = document.createElement('tbody');
-      const firstDay = new Date(YEAR, monthIndex, 1).getDay();
-      const daysInMonth = new Date(YEAR, monthIndex + 1, 0).getDate();
-      let row = document.createElement('tr');
-
-      for (let i = 0; i < firstDay; i++) { row.appendChild(document.createElement('td')) }
-      for (let d = 1; d <= daysInMonth; d++) {
-        const date = new Date(YEAR, monthIndex, d);
-        const td = document.createElement('td');
-        td.textContent = d;
-        if (date.getDay() === 0 || date.getDay() === 6) td.classList.add('weekend');
-        if (date.getFullYear() === today.getFullYear() && date.getMonth() === today.getMonth() && date.getDate() === today.getDate()) td.classList.add('today');
-
-        td.addEventListener('click', () => {
-          document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
-          td.classList.add('selected');
-          todayDisplay.textContent = `Selected: ${new Date(YEAR, monthIndex, d).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`;
-        });
-
-        row.appendChild(td);
-        if (row.children.length === 7) { tbody.appendChild(row); row = document.createElement('tr') }
-      }
-      if (row.children.length > 0) tbody.appendChild(row);
-
-      table.appendChild(tbody);
-      month.appendChild(table);
-      return month;
-    }
-
-    for (let i = 0; i < 12; i++) grid.appendChild(createMonth(i));
-
-    function updateClock() {
-      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }));
-      let hours = now.getHours();
-      const ampm = hours >= 12 ? 'PM' : 'AM';
-      hours = hours % 12 || 12;
-      const minutes = now.getMinutes().toString().padStart(2, '0');
-      const seconds = now.getSeconds().toString().padStart(2, '0');
-      document.getElementById('digitalClock').textContent = `${hours}:${minutes}:${seconds} ${ampm}`;
-    }
-
-    setInterval(updateClock, 1000);
-    updateClock();
-  </script>
+<script src="js/app.js?v=1"></script>
 </body>
-
 </html>

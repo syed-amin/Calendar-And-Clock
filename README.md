@@ -1,0 +1,12 @@
+# Calendar & Clock
+
+Beautiful animated calendar web app. Created by **Syed Amin Hussain** — https://syed-amin.github.io/
+
+## Features
+- **Calendar** — 2027 by default, year selector 2020–2030, 12 month cards, today highlight, Fri/Sat weekend, live Bangladesh clock (analog + digital), click a month to zoom.
+- **বাংলা ক্যালেন্ডার** — Bangla months of 2027 (বৈশাখ ১৪৩৪ – চৈত্র ১৪৩৪) per the revised Bangladesh calendar (1 Boishakh = 14 April), Bangla digits.
+- **রমজান ক্যালেন্ডার** — 30 roza, expected 9 Feb – 10 Mar 2027, Dhaka sehri/iftar times (approximate, moon-sighting dependent), Jumatul Bida & Shab-e-Qadr marked.
+- **সরকারি ছুটি** — 2027 Bangladesh government holidays in Bangla.
+- Dark/light mode (persisted), fully animated, responsive.
+
+Vanilla HTML/CSS/JS. Open `index.html` or visit https://syed-amin.github.io/Calendar-And-Clock/
