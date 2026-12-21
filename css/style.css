@@ -646,3 +646,64 @@ html[data-theme="light"]:not([data-clock-design]) .clock-face,html[data-theme="l
 .clock-time{font-family:Orbitron,Sora,sans-serif!important;letter-spacing:.04em}
 
 .clock-time{font-family:Sora,Inter,sans-serif!important;letter-spacing:0}
+
+/* ===== v29: clock picker stylish colouring + animation ===== */
+@property --ck-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+.clock-picker{position:relative;isolation:isolate;border:none;
+  box-shadow:0 34px 80px rgba(0,0,0,.55),0 0 60px -18px rgba(20,184,166,.55),0 0 90px -30px rgba(219,39,119,.5)}
+.clock-picker::before{content:"";position:absolute;inset:0;border-radius:22px;padding:2px;z-index:-1;
+  background:conic-gradient(from var(--ck-angle),#14b8a6,#2563eb,#db2777,#f5c542,#059669,#14b8a6);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:ckBorderSpin 5s linear infinite}
+@keyframes ckBorderSpin{to{--ck-angle:360deg}}
+.clock-picker::after{content:"";position:absolute;inset:0;border-radius:22px;z-index:-2;pointer-events:none;
+  background:radial-gradient(320px 180px at 12% 0%,rgba(20,184,166,.20),transparent 65%),
+             radial-gradient(320px 200px at 88% 8%,rgba(219,39,119,.16),transparent 65%),
+             radial-gradient(380px 220px at 50% 112%,rgba(37,99,235,.18),transparent 65%)}
+.clock-picker-head h3{background:linear-gradient(90deg,#14b8a6,#60a5fa,#f472b6,#f5c542,#14b8a6);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:ckTitleFlow 6s ease-in-out infinite}
+@keyframes ckTitleFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.clock-picker-close:hover{box-shadow:0 8px 22px rgba(244,114,182,.5)}
+.clock-design-grid{perspective:700px}
+.clock-design-option{--tint:#14b8a6;overflow:hidden;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--tint) 26%,var(--card)),var(--card) 72%);
+  border-color:color-mix(in srgb,var(--tint) 45%,var(--border));
+  transition:border-color .3s,box-shadow .35s,transform .35s cubic-bezier(.22,.9,.32,1.25),background .3s}
+.clock-design-option[data-design="gold"]{--tint:#f5c542}
+.clock-design-option[data-design="midnight"]{--tint:#3b82f6}
+.clock-design-option[data-design="rose"]{--tint:#ec4899}
+.clock-design-option[data-design="emerald"]{--tint:#10b981}
+.clock-design-option[data-design="minimal"]{--tint:#94a3b8}
+.clock-design-option::before{content:"";position:absolute;inset:-40%;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(circle at 50% 32%,color-mix(in srgb,var(--tint) 42%,transparent),transparent 55%)}
+.clock-picker-backdrop.open .clock-design-option{animation:clockOptIn29 .6s cubic-bezier(.22,.9,.32,1.18) both;animation-delay:calc(var(--i)*80ms)}
+@keyframes clockOptIn29{0%{opacity:0;transform:translateY(30px) rotateX(38deg) scale(.88)}
+  60%{opacity:1;transform:translateY(-4px) rotateX(-4deg) scale(1.02)}
+  100%{opacity:1;transform:none}}
+.clock-design-option:hover,.clock-design-option:focus-visible{transform:translateY(-6px) scale(1.03);
+  border-color:var(--tint);outline:none;
+  box-shadow:0 18px 38px -8px color-mix(in srgb,var(--tint) 65%,transparent),0 0 0 1px var(--tint),0 0 30px -6px color-mix(in srgb,var(--tint) 70%,transparent)}
+.clock-design-option:hover::before,.clock-design-option:focus-visible::before{opacity:1}
+.clock-design-option:active{transform:translateY(-2px) scale(.98)}
+.mini-clock{transition:transform .45s cubic-bezier(.22,.9,.32,1.3),box-shadow .35s}
+.clock-design-option:hover .mini-clock,.clock-design-option:focus-visible .mini-clock{
+  transform:rotate(-10deg) scale(1.12);
+  box-shadow:0 16px 30px rgba(0,0,0,.4),0 0 26px -4px color-mix(in srgb,var(--tint) 80%,transparent),inset 0 0 0 4px var(--ck-ring),inset 0 0 0 5.5px var(--ck-ring-soft),inset 0 -6px 12px rgba(0,0,0,.25)}
+.mini-clock .ms{transition:transform .6s cubic-bezier(.22,.9,.32,1.2)}
+.clock-design-option:hover .mini-clock .ms{transform:rotate(550deg)}
+.clock-design-option.selected{border-color:var(--tint);
+  background:linear-gradient(165deg,color-mix(in srgb,var(--tint) 38%,var(--card)),var(--card) 78%);
+  animation:ckSelectedPulse 1.8s ease-in-out infinite}
+@keyframes ckSelectedPulse{
+  0%,100%{box-shadow:0 10px 26px -6px color-mix(in srgb,var(--tint) 55%,transparent),0 0 0 1px var(--tint)}
+  50%{box-shadow:0 16px 40px -6px color-mix(in srgb,var(--tint) 85%,transparent),0 0 0 1px var(--tint),0 0 34px -4px color-mix(in srgb,var(--tint) 75%,transparent)}}
+.clock-design-option.selected::after{background:var(--tint);color:#fff;z-index:2;
+  box-shadow:0 4px 14px color-mix(in srgb,var(--tint) 70%,transparent);animation:ckCheckPop .45s cubic-bezier(.22,.9,.32,1.4) both}
+@keyframes ckCheckPop{0%{transform:scale(0) rotate(-40deg)}100%{transform:scale(1) rotate(0)}}
+.clock-design-option.selected .mini-clock{transform:scale(1.06)}
+html[data-theme="light"] .clock-picker{box-shadow:0 30px 70px rgba(15,23,42,.28),0 0 55px -20px rgba(20,184,166,.5),0 0 80px -32px rgba(219,39,119,.45)}
+@media(prefers-reduced-motion:reduce){
+  .clock-picker::before,.clock-picker-head h3,.clock-design-option.selected,.clock-design-option.selected::after{animation:none}
+  .clock-picker-backdrop.open .clock-design-option{animation:none;opacity:1;transform:none}
+  .mini-clock,.clock-design-option{transition:none}}
