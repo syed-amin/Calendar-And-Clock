@@ -18,7 +18,7 @@ syncThemeIcon();
 $$('.tab').forEach(tab=>tab.addEventListener('click',()=>{
   $$('.tab').forEach(t=>t.classList.toggle('active',t===tab));
   $$('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+tab.dataset.tab));
-  document.body.classList.toggle('note-active',tab.dataset.tab==='note');
+  document.body.classList.toggle('note-active',['note','holiday','holidays','suti'].includes(tab.dataset.tab));
   window.scrollTo({top:0,behavior:'smooth'});
 }));
 
