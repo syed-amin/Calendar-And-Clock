@@ -446,3 +446,16 @@ body.note-active main{padding-top:1.2rem}
 .mouse-ring.big{width:52px;height:52px;background:rgba(20,184,166,.10);border-color:rgba(20,184,166,.95)}
 .mouse-dot2{position:fixed;left:0;top:0;width:6px;height:6px;border-radius:50%;background:#14b8a6;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
 @media(hover:none),(pointer:coarse){.mouse-ring,.mouse-dot2{display:none}}
+
+/* v12 todo due date: calendar icon + empty space, date shows after select */
+.todo-due-wrap{position:relative;flex:1.2;min-width:0;display:flex}
+.todo-form-row button.todo-due-btn{flex:1;min-width:0;display:flex;align-items:center;gap:.55rem;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:12px;padding:.72rem .9rem;font-family:inherit;font-size:.95rem;cursor:pointer;box-shadow:none;text-align:left;transition:border-color .2s,box-shadow .2s}
+.todo-form-row button.todo-due-btn:hover{transform:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.todo-due-btn i{color:var(--accent);font-size:1.05rem;flex:0 0 auto}
+.todo-due-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.2em}
+.todo-form-row button.todo-due-clear{position:absolute;right:.35rem;top:50%;transform:translateY(-50%);flex:none;width:26px;height:26px;border:0;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);font-size:1rem;line-height:1;cursor:pointer;box-shadow:none;display:grid;place-items:center;padding:0}
+.todo-form-row button.todo-due-clear:hover{transform:translateY(-50%) scale(1.12)}
+.todo-due-clear[hidden]{display:none}
+.todo-due-btn.has-date{padding-right:2.1rem}
+.todo-due-hidden{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+@media(max-width:640px){.todo-due-wrap{flex:1 1 42%}}

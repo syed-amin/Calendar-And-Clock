@@ -314,12 +314,28 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
     $('#statDone').textContent=todos.filter(t=>t.done).length;
     $('#statLeft').textContent=todos.filter(t=>!t.done).length;
   }
+  const dueInput=$('#todoDue'),dueBtn=$('#todoDueBtn'),dueLabel=$('#todoDueLabel'),dueClear=$('#todoDueClear');
+  function syncDue(){
+    if(dueInput.value){
+      const d=new Date(dueInput.value+'T00:00:00');
+      dueLabel.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+      dueClear.hidden=false;dueBtn.classList.add('has-date');
+    }else{dueLabel.textContent='';dueClear.hidden=true;dueBtn.classList.remove('has-date');}
+  }
+  dueBtn.addEventListener('click',()=>{
+    try{if(dueInput.showPicker){dueInput.showPicker();return;}}catch(err){}
+    dueInput.focus();dueInput.click();
+  });
+  dueInput.addEventListener('change',syncDue);
+  dueInput.addEventListener('input',syncDue);
+  dueClear.addEventListener('click',e=>{e.stopPropagation();dueInput.value='';syncDue();});
+  syncDue();
   $('#todoForm').addEventListener('submit',e=>{
     e.preventDefault();
     const text=$('#todoText').value.trim();if(!text)return;
     todos.unshift({id:Date.now(),text,priority:$('#todoPriority').value,due:$('#todoDue').value,done:false});
     save('calTodosV1',todos);
-    $('#todoText').value='';$('#todoDue').value='';
+    $('#todoText').value='';$('#todoDue').value='';syncDue();
     renderTodos();
   });
   $('#todoList').addEventListener('click',e=>{
