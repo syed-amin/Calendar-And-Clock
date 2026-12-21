@@ -222,3 +222,120 @@ footer,main{position:relative;z-index:1}
 .clock-face{animation:none;transform:none;transform-style:flat}
 .clock-dot{transform:none}
 .hero{perspective:none}
+
+/* ===== v5: Sylhet Ramadan timetable + full mobile responsiveness ===== */
+html,body{max-width:100%;overflow-x:clip}
+img,svg,video{max-width:100%}
+main,.panel,.panel-head,.clock-card,.month-card,.roza-card,.holiday-card,.note-card{min-width:0}
+.months-grid,.ramadan-grid,.holiday-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr))}
+.ramadan-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr))}
+.holiday-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.tab,.theme-toggle,.year-btn,.year-picker select{min-height:44px}
+.tab{flex:0 0 auto;white-space:nowrap}
+.clock-info{min-width:0}
+.clock-date,.clock-bn,.hint,.note-card,.holiday-card h3,.holiday-card p{overflow-wrap:anywhere}
+.roza-row{gap:.75rem}
+.roza-row span{min-width:0}
+.roza-row b{flex:0 0 auto;white-space:nowrap}
+
+/* Tablet: nav gets its own comfortable row; calendars use two columns. */
+@media(max-width:900px){
+  .nav{gap:.7rem;padding:.65rem 1rem}
+  .logo{margin-right:auto}
+  .tabs{order:3;width:100%;max-width:100%;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{scroll-snap-align:start}
+  main{padding:1.35rem 1rem 2.6rem}
+  .months-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+  .ramadan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .holiday-list{grid-template-columns:1fr}
+}
+
+/* Phones: one clear calendar/roza/holiday card per row, stacked clock. */
+@media(max-width:640px){
+  .nav{padding:.6rem .8rem;row-gap:.55rem}
+  .logo{font-size:1.12rem;gap:.45rem}
+  .logo-mark{width:40px;height:40px;border-radius:11px}
+  .theme-toggle{width:44px;height:44px;flex:0 0 44px}
+  .tabs{padding:.28rem;border-radius:16px}
+  .tab{padding:.62rem .82rem;font-size:.92rem;border-radius:12px}
+  main{padding:1.1rem .8rem 2.4rem}
+  .hero{padding:.55rem 0 1.35rem}
+  .eyebrow{letter-spacing:.22em;font-size:.66rem}
+  .hero h1{font-size:clamp(1.85rem,10vw,2.55rem);margin:.45rem 0 1rem;overflow-wrap:anywhere}
+  .clock-card{display:flex;width:min(100%,430px);flex-direction:column;align-items:center;gap:.75rem;padding:1rem;border-radius:18px}
+  .clock-face{width:82px;height:82px}
+  .clock-info{text-align:center;width:100%}
+  .clock-time{font-size:clamp(1.75rem,9vw,2.15rem)}
+  .clock-date{font-size:.92rem;line-height:1.45}
+  .clock-bn{font-size:.98rem;line-height:1.5}
+  .panel-head{align-items:flex-start;gap:.7rem}
+  .panel-head h2{font-size:1.45rem;line-height:1.3}
+  .badge{max-width:100%;white-space:normal;line-height:1.35;text-align:center}
+  .hint{font-size:.98rem;line-height:1.65;margin-bottom:1rem}
+  .year-picker{width:100%;justify-content:space-between}
+  .year-btn{width:46px;height:46px;flex:0 0 46px}
+  .year-picker select{flex:1;min-width:0;height:46px;text-align:center}
+  .months-grid{grid-template-columns:minmax(0,1fr);gap:.85rem}
+  .month-card{width:min(100%,440px);justify-self:center;padding:1rem .85rem}
+  .month-title h3{font-size:1.15rem}
+  .week-row,.days-grid{gap:2px}
+  .week-row span{font-size:.66rem;padding:.3rem 0}
+  .days-grid span{display:grid;place-items:center;min-height:36px;padding:.3rem 0;font-size:.9rem}
+  .month-foot{gap:.5rem;flex-wrap:wrap;line-height:1.45}
+  .ramadan-grid{grid-template-columns:minmax(0,1fr);gap:.85rem}
+  .roza-card{width:min(100%,440px);justify-self:center;padding:1rem}
+  .roza-top{gap:.6rem;flex-wrap:wrap}
+  .roza-row{padding:.55rem .1rem;line-height:1.45}
+  .holiday-card{width:100%;gap:.8rem;padding:.9rem;align-items:flex-start}
+  .holiday-date{width:68px;padding:.55rem .15rem}
+  .holiday-card>div:last-child{min-width:0}
+  .holiday-card h3{font-size:1.03rem;line-height:1.45}
+  .holiday-card p{line-height:1.5}
+  .note-card{padding:.95rem 1rem;line-height:1.7}
+  footer{padding:1.35rem .9rem 2rem;line-height:1.65;overflow-wrap:anywhere}
+}
+
+/* Small phones (360–390px): keep every label and date comfortably inside. */
+@media(max-width:420px){
+  .nav{padding-inline:.65rem}
+  .logo{font-size:1.03rem}
+  .logo-mark{width:38px;height:38px}
+  .tab{padding:.6rem .72rem;font-size:.88rem}
+  main{padding-inline:.65rem}
+  .hero h1{font-size:1.82rem}
+  .clock-card{padding:.9rem .75rem}
+  .panel-head h2{font-size:1.32rem}
+  .badge{font-size:.86rem;padding:.42rem .8rem}
+  .month-card{padding:.9rem .65rem}
+  .days-grid span{min-height:34px;font-size:.86rem}
+  .week-row span{font-size:.6rem}
+  .roza-card{padding:.9rem .85rem}
+  .roza-num{font-size:1rem;padding:.28rem .72rem}
+  .roza-date{font-size:.88rem}
+  .roza-row{font-size:.95rem}
+  .holiday-card{gap:.65rem;padding:.85rem .75rem}
+  .holiday-date{width:62px;font-size:.94rem}
+  .holiday-date small{font-size:.72rem}
+}
+
+/* Very narrow screens: avoid squeezed holiday cards. */
+@media(max-width:340px){
+  .logo em{display:none}
+  .holiday-card{flex-direction:column;align-items:stretch}
+  .holiday-date{width:100%}
+  .roza-row{align-items:flex-start}
+}
+
+/* Clear Bangla digits site-wide: Noto Sans Bengali first (distinct ১), tabular figures. */
+body{font-family:Inter,"Noto Sans Bengali","Hind Siliguri",sans-serif}
+.bn,.bn button,.bn h2,.bn h3,.bn .badge,.bn .hint,.bn .note-card,
+.clock-bn,.month-card .days-grid,.month-card .month-foot,
+.roza-num,.roza-date,.roza-row,.roza-tag,.holiday-date,.holiday-card{
+  font-family:"Noto Sans Bengali","Hind Siliguri",Inter,sans-serif;
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  letter-spacing:normal;
+}
+.bn .days-grid span,.roza-num,.roza-row b,.holiday-date,.badge{font-weight:700}
+.bn .month-title h3{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif}

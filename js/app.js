@@ -115,15 +115,15 @@ function banglaCardHTML(m,i){
 }
 $('#banglaGrid').innerHTML=BANGLA_MONTHS.map(banglaCardHTML).join('');
 
-/* ---------- Ramadan 2027: 9 Feb – 10 Mar, 30 roza, Dhaka ---------- */
+/* ---------- Ramadan 2027: 9 Feb – 10 Mar, 30 roza, Sylhet timetable ---------- */
 function fmtBnTime(totalMin){
   let h=Math.floor(totalMin/60),m=totalMin%60;
   return `${bn(h)}:${bn(String(m).padStart(2,'0'))}`;
 }
 function renderRamadan(){
   const start=new Date(2027,1,9); /* 9 Feb 2027 */
-  const sehriStart=5*60+18, sehriEnd=4*60+57;   /* 5:18 -> 4:57 */
-  const iftarStart=17*60+52, iftarEnd=18*60+7; /* 5:52 PM -> 6:07 PM */
+  const sehriStart=5*60+13, sehriEnd=4*60+51;   /* Sylhet: 5:13 AM -> 4:51 AM */
+  const iftarStart=17*60+44, iftarEnd=18*60+1; /* Sylhet: 5:44 PM -> 6:01 PM */
   let html='';
   for(let i=0;i<30;i++){
     const date=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
