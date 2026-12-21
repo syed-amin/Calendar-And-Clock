@@ -642,3 +642,5 @@ html[data-theme="light"]:not([data-clock-design]) .clock-face,html[data-theme="l
 .mini-clock .md{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--ck-dot-a),var(--ck-dot-b) 70%)}
 @media(max-width:560px){.clock-design-grid{grid-template-columns:repeat(2,1fr)}.mini-clock{width:60px;height:60px}.clock-picker{padding:1.05rem}}
 @media(prefers-reduced-motion:reduce){.clock-face,.clock-picker,.clock-picker-backdrop,.clock-design-option{transition:none}.clock-picker-backdrop.open .clock-design-option{animation:none;opacity:1;transform:none}}
+
+.clock-time{font-family:Orbitron,Sora,sans-serif!important;letter-spacing:.04em}
