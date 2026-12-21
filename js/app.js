@@ -218,6 +218,7 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
     {id:3,text:'Try dark / light mode 🌗',priority:'low',due:'',done:true}
   ]);
   let selColor=COLORS[0], editingId=null, filter='all';
+  const expandedNotes=new Set();
 
   const picker=$('#colorPicker');
   picker.innerHTML=COLORS.map(c=>`<button type="button" class="color-dot${c===selColor?' sel':''}" data-color="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('');
@@ -231,13 +232,19 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
     const q=($('#noteSearch').value||'').toLowerCase();
     const list=notes.filter(n=>(n.title+' '+n.body).toLowerCase().includes(q))
       .sort((a,b)=>(b.pinned-a.pinned)||(b.ts-a.ts));
-    $('#stickyGrid').innerHTML=list.map((n,i)=>`<article class="sticky" style="background:${n.color};--i:${i};--rot:${(i%3-1)*1.6}deg">
-      <h4>${esc(n.title)||'Untitled'}</h4><p>${esc(n.body)}</p>
+    $('#stickyGrid').innerHTML=list.map((n,i)=>{
+      const body=String(n.body||'');
+      const isLong=body.length>100||body.split('\n').length>4;
+      const expanded=isLong&&expandedNotes.has(n.id);
+      return `<article class="sticky${isLong?' is-long':''}${expanded?' expanded':''}" data-note-id="${n.id}" style="background:${n.color};--i:${i};--rot:${(i%3-1)*1.6}deg"${isLong?` tabindex="0" role="button" aria-expanded="${expanded}" title="${expanded?'Click to collapse':'Click to expand'}"`:''}>
+      <h4>${esc(n.title)||'Untitled'}</h4>
+      <div class="sticky-body"><p>${esc(body)}</p></div>
+      ${isLong?`<div class="sticky-more"><span>${expanded?'Show less':'Read more'}</span><i class="fa-solid fa-chevron-down"></i></div>`:''}
       <div class="sticky-foot"><time>${new Date(n.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</time>
       <button class="sticky-btn${n.pinned?' pinned':''}" data-act="pin" data-id="${n.id}" title="Pin"><i class="fa-solid fa-thumbtack"></i></button>
       <button class="sticky-btn" data-act="edit" data-id="${n.id}" title="Edit"><i class="fa-solid fa-pen"></i></button>
       <button class="sticky-btn" data-act="del" data-id="${n.id}" title="Delete"><i class="fa-solid fa-trash"></i></button></div>
-    </article>`).join('');
+    </article>`;}).join('');
     $('#noteEmpty').hidden=list.length>0;
     updateStats();
   }
@@ -260,10 +267,37 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
   });
   $('#noteCancel').addEventListener('click',resetNoteForm);
   $('#noteSearch').addEventListener('input',renderNotes);
+  function toggleSticky(card){
+    if(!card||!card.classList.contains('is-long'))return;
+    const id=+card.dataset.noteId;
+    const wrap=card.querySelector('.sticky-body');
+    const willExpand=!card.classList.contains('expanded');
+    const previewH=parseFloat(getComputedStyle(document.documentElement).fontSize)*6; /* 6rem preview cap */
+    const startH=wrap.getBoundingClientRect().height;
+    if(willExpand)expandedNotes.add(id);else expandedNotes.delete(id);
+    card.classList.toggle('expanded',willExpand);
+    card.setAttribute('aria-expanded',String(willExpand));
+    card.title=willExpand?'Click to collapse':'Click to expand';
+    const more=card.querySelector('.sticky-more span');
+    if(more)more.textContent=willExpand?'Show less':'Read more';
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){wrap.style.maxHeight='';return;}
+    const targetH=willExpand?wrap.scrollHeight:previewH;
+    wrap.style.maxHeight=startH+'px';
+    void wrap.offsetHeight; /* reflow so transition runs */
+    requestAnimationFrame(()=>{wrap.style.maxHeight=targetH+'px';});
+    const done=ev=>{
+      if(ev&&ev.propertyName!=='max-height')return;
+      wrap.style.maxHeight='';
+      wrap.removeEventListener('transitionend',done);
+    };
+    wrap.addEventListener('transitionend',done);
+    setTimeout(done,700);
+  }
   $('#stickyGrid').addEventListener('click',e=>{
-    const btn=e.target.closest('[data-act]');if(!btn)return;
+    const btn=e.target.closest('[data-act]');
+    if(!btn){toggleSticky(e.target.closest('.sticky'));return;}
     const id=+btn.dataset.id, n=notes.find(x=>x.id===id);if(!n)return;
-    if(btn.dataset.act==='del'){notes=notes.filter(x=>x.id!==id);if(editingId===id)resetNoteForm();}
+    if(btn.dataset.act==='del'){notes=notes.filter(x=>x.id!==id);expandedNotes.delete(id);if(editingId===id)resetNoteForm();}
     if(btn.dataset.act==='pin'){n.pinned=!n.pinned;}
     if(btn.dataset.act==='edit'){
       editingId=id;$('#noteTitle').value=n.title;$('#noteBody').value=n.body;selColor=n.color;
@@ -276,6 +310,12 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
     save('calNotesV1',notes);renderNotes();
   });
 
+  $('#stickyGrid').addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    if(e.target.closest('[data-act]'))return;
+    const card=e.target.closest('.sticky.is-long');
+    if(card){e.preventDefault();toggleSticky(card);}
+  });
   function confetti(x,y){
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const cols=['#14b8a6','#0f766e','#fbbf24','#94a3b8'];

@@ -472,3 +472,27 @@ footer{flex-shrink:0;margin-top:auto}
 .mouse-trail{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);background:linear-gradient(135deg,#ec4899,#a855f7,#14b8a6);animation:trailFade .55s ease-out forwards}
 @keyframes trailFade{to{opacity:0;transform:translate(-50%,-50%) scale(.25)}}
 @media(hover:none),(pointer:coarse){.mouse-trail{display:none}}
+
+/* v15 sticky notes: small preview, click to expand that note only */
+.sticky-grid{align-items:start}
+.sticky{min-height:0;height:auto;align-self:start}
+.sticky.is-long{cursor:pointer}
+.sticky-body{max-height:6rem;overflow:hidden;transition:max-height .55s cubic-bezier(.22,.61,.36,1)}
+.sticky.expanded .sticky-body{max-height:200rem}
+.sticky.is-long:not(.expanded) .sticky-body{
+  -webkit-mask-image:linear-gradient(to bottom,#000 52%,transparent 97%);
+  mask-image:linear-gradient(to bottom,#000 52%,transparent 97%);
+}
+.sticky h4{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sticky.expanded h4{-webkit-line-clamp:unset}
+.sticky.expanded{transform:rotate(0);z-index:3;box-shadow:0 26px 44px rgba(0,0,0,.38)}
+.sticky-more{display:flex;align-items:center;gap:.35rem;margin-top:.55rem;font-size:.78rem;font-weight:800;opacity:.62;user-select:none}
+.sticky-more i{font-size:.68rem;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.sticky.expanded .sticky-more i{transform:rotate(180deg)}
+.sticky:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:640px){
+  .sticky{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .sticky-body,.sticky-more i{transition:none}
+}
