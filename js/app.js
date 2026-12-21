@@ -175,3 +175,24 @@ $('#holidayList').innerHTML=HOLIDAYS.map((h,i)=>{
   </article>`;
 }).join('');
 $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুটি`;
+
+/* ---------- 3D tilt (desktop hover only) ---------- */
+(function(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const SEL='.month-card,.roza-card,.holiday-card,.note-card,.clock-card';
+  let current=null;
+  document.addEventListener('pointermove',e=>{
+    const card=e.target.closest?e.target.closest(SEL):null;
+    if(current&&current!==card){current.style.setProperty('--rx','0deg');current.style.setProperty('--ry','0deg');}
+    current=card;
+    if(!card)return;
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.style.setProperty('--ry',(x*10).toFixed(2)+'deg');
+    card.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>{
+    if(current){current.style.setProperty('--rx','0deg');current.style.setProperty('--ry','0deg');current=null;}
+  });
+})();

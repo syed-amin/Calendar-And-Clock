@@ -84,9 +84,9 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:1.6rem 1
 .ramadan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1rem}
 .roza-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1rem;box-shadow:var(--shadow);animation:cardIn .6s both;animation-delay:calc(var(--i)*40ms);transition:transform .3s;position:relative;overflow:hidden}
 .roza-card:hover{transform:translateY(-5px)}
-.roza-card.special{border-color:rgba(251,191,36,.65);background:linear-gradient(160deg,rgba(251,191,36,.16),var(--card))}
+.roza-card.special{border-color:rgba(251,191,36,.65);background:var(--card)}
 .roza-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.55rem}
-.roza-num{font-family:Sora,"Hind Siliguri",sans-serif;font-weight:800;font-size:1.05rem;background:linear-gradient(120deg,#8b5cf6,#ec4899 55%,#22d3ee);color:#fff;padding:.25rem .8rem;border-radius:999px}
+.roza-num{font-family:Sora,"Hind Siliguri",sans-serif;font-weight:800;font-size:1.05rem;background:var(--accent-dark);color:#fff;padding:.25rem .8rem;border-radius:999px}
 .roza-date{color:var(--muted);font-weight:600;font-size:.9rem}
 .roza-row{display:flex;justify-content:space-between;padding:.42rem .2rem;border-top:1px dashed var(--border);font-weight:600}
 .roza-row b{font-variant-numeric:tabular-nums}
@@ -119,4 +119,74 @@ footer strong{color:var(--text)}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ===== v3: simple solid roza pill + full-site 3D animation ===== */
+.roza-num{background:var(--accent-dark);box-shadow:0 4px 10px rgba(15,118,110,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.roza-card.special{background:var(--card)}
+
+/* floating subtle solid shapes */
+.bg-shapes{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;perspective:900px}
+.bg-shapes span{position:absolute;display:block;opacity:.10;transform-style:preserve-3d;animation:shapeFloat 14s ease-in-out infinite}
+.bg-shapes span:nth-child(1){width:120px;height:120px;border-radius:28px;background:var(--accent);top:8%;left:3%}
+.bg-shapes span:nth-child(2){width:70px;height:70px;border-radius:50%;background:var(--amber);top:18%;right:6%;animation-delay:-3s}
+.bg-shapes span:nth-child(3){width:90px;height:90px;border-radius:22px;background:var(--accent-dark);bottom:12%;left:6%;animation-delay:-6s}
+.bg-shapes span:nth-child(4){width:54px;height:54px;border-radius:14px;background:var(--amber);bottom:22%;right:4%;animation-delay:-2s}
+.bg-shapes span:nth-child(5){width:44px;height:44px;border-radius:50%;background:var(--accent);top:52%;left:46%;animation-delay:-8s}
+.bg-shapes span:nth-child(6){width:64px;height:64px;border-radius:18px;background:var(--accent-dark);top:64%;right:16%;animation-delay:-5s}
+@keyframes shapeFloat{0%,100%{transform:translateY(0) rotateX(0) rotateY(0)}50%{transform:translateY(-26px) rotateX(38deg) rotateY(46deg)}}
+.nav{position:sticky;z-index:50}
+footer,main{position:relative;z-index:1}
+
+/* 3D entrance + tilt cards */
+.months-grid,.ramadan-grid,.holiday-list{perspective:1100px}
+.month-card,.roza-card,.holiday-card,.note-card,.clock-card{
+  transform-style:preserve-3d;will-change:transform;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));
+  transition:transform .35s ease,border-color .3s,box-shadow .3s;
+  animation:cardIn3d .7s cubic-bezier(.22,.61,.36,1) backwards;
+  animation-delay:calc(var(--i,0)*45ms);
+}
+.clock-card{animation:cardIn3d .8s .1s cubic-bezier(.22,.61,.36,1) backwards}
+@keyframes cardIn3d{from{opacity:0;transform:perspective(900px) translateY(34px) rotateX(42deg) rotateY(-8deg) scale(.94)}to{opacity:1;transform:perspective(900px) rotateX(0) rotateY(0)}}
+@media(hover:hover) and (pointer:fine){
+  .month-card:hover,.roza-card:hover,.holiday-card:hover,.note-card:hover{--ty:-6px;border-color:var(--accent);box-shadow:0 24px 44px rgba(0,0,0,.34)}
+  html[data-theme="light"] .month-card:hover,html[data-theme="light"] .roza-card:hover,html[data-theme="light"] .holiday-card:hover,html[data-theme="light"] .note-card:hover{box-shadow:0 24px 44px rgba(15,23,42,.16)}
+  .month-title,.roza-top,.holiday-date{transform:translateZ(26px)}
+  .days-grid,.roza-row{transform:translateZ(14px)}
+}
+.month-title,.roza-top,.holiday-date,.days-grid,.roza-row{transition:transform .35s ease}
+
+/* panel + tab 3D transitions */
+.panel.active{animation:panelIn3d .55s cubic-bezier(.22,.61,.36,1) both;transform-origin:50% 0}
+@keyframes panelIn3d{from{opacity:0;transform:perspective(1100px) translateY(22px) rotateX(7deg)}to{opacity:1;transform:perspective(1100px) rotateX(0)}}
+.tab{transition:background .25s,color .25s,transform .25s}
+.tab i{transition:transform .3s}
+@media(hover:hover){.tab:hover{transform:translateY(-2px)}.tab:hover i{transform:translateY(-2px) rotate(-8deg) scale(1.15)}}
+.tab.active{transform:translateY(-1px) scale(1.03);box-shadow:0 8px 18px rgba(15,118,110,.35)}
+.badge{box-shadow:0 6px 14px rgba(15,118,110,.3)}
+
+/* 3D clock */
+.hero{perspective:1000px}
+.clock-face{transform-style:preserve-3d;box-shadow:0 14px 28px rgba(0,0,0,.35),inset 0 3px 8px rgba(255,255,255,.18),inset 0 -8px 14px rgba(0,0,0,.28);animation:clockFloat 5s ease-in-out infinite}
+@keyframes clockFloat{0%,100%{transform:rotateX(0) rotateY(-5deg) translateY(0)}50%{transform:rotateX(4deg) rotateY(5deg) translateY(-5px)}}
+.hand{box-shadow:2px 3px 4px rgba(0,0,0,.35)}
+.clock-dot{box-shadow:0 2px 6px rgba(0,0,0,.4);transform:translateZ(8px)}
+.logo-mark{transform-style:preserve-3d;box-shadow:0 8px 16px rgba(15,118,110,.4);transition:transform .4s}
+.logo:hover .logo-mark{transform:rotateY(24deg) rotateX(-10deg)}
+.year-btn,.theme-toggle{transition:transform .25s,background .25s,color .25s}
+.year-btn:active,.theme-toggle:active{transform:scale(.9)}
+.days-grid span.day{transition:background .2s,transform .2s}
+@media(hover:hover){.days-grid span.day:hover{transform:translateZ(10px) scale(1.14)}}
+.days-grid span.today{box-shadow:0 6px 14px rgba(15,118,110,.45);animation:todayPulse 2.2s ease-in-out infinite}
+@keyframes todayPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.holiday-date{box-shadow:0 8px 16px rgba(15,118,110,.32),inset 0 1px 0 rgba(255,255,255,.25)}
+
+@media(max-width:760px){
+  .bg-shapes span{opacity:.06}
+  .month-card,.roza-card,.holiday-card{animation-duration:.5s}
+}
+@media(prefers-reduced-motion:reduce){
+  .bg-shapes{display:none}
+  .clock-face,.days-grid span.today{animation:none}
 }
