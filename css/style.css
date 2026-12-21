@@ -496,3 +496,6 @@ footer{flex-shrink:0;margin-top:auto}
 @media(prefers-reduced-motion:reduce){
   .sticky-body,.sticky-more i{transition:none}
 }
+
+/* v16 mouse dot website teal colour */
+.mouse-dot2,.mouse-trail{background:#14b8a6!important}
