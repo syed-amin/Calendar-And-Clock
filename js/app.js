@@ -199,3 +199,146 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
   document.addEventListener('mouseleave',clear);
   window.addEventListener('blur',clear);
 })();
+
+/* ---------- v6: sticky notes + to-do ---------- */
+(function(){
+  const COLORS=['#fef08a','#fbcfe8','#bfdbfe','#bbf7d0','#fed7aa','#ddd6fe','#a5f3fc','#fecaca'];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const load=(k,seed)=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:seed;}catch(e){return seed;}};
+  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+  let notes=load('calNotesV1',[
+    {id:1,title:'Welcome! 👋',body:'This is your sticky note board. Add, edit, pin and colour your notes — they stay saved in this browser.',color:COLORS[0],pinned:true,ts:Date.now()},
+    {id:2,title:'Ramadan 2027 🌙',body:'১ম রোজা সম্ভাব্য ৯ ফেব্রুয়ারি। সিলেটের সেহরি-ইফতারের সময় রমজান tab-এ আছে।',color:COLORS[3],pinned:false,ts:Date.now()},
+    {id:3,title:'Idea 💡',body:'Write your next big idea here…',color:COLORS[1],pinned:false,ts:Date.now()}
+  ]);
+  let todos=load('calTodosV1',[
+    {id:1,text:'Check 2027 calendar 📅',priority:'medium',due:'',done:false},
+    {id:2,text:'Plan Ramadan shopping 🌙',priority:'high',due:'',done:false},
+    {id:3,text:'Try dark / light mode 🌗',priority:'low',due:'',done:true}
+  ]);
+  let selColor=COLORS[0], editingId=null, filter='all';
+
+  const picker=$('#colorPicker');
+  picker.innerHTML=COLORS.map(c=>`<button type="button" class="color-dot${c===selColor?' sel':''}" data-color="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('');
+  picker.addEventListener('click',e=>{
+    const d=e.target.closest('.color-dot');if(!d)return;
+    selColor=d.dataset.color;
+    $$('.color-dot').forEach(x=>x.classList.toggle('sel',x===d));
+  });
+
+  function renderNotes(){
+    const q=($('#noteSearch').value||'').toLowerCase();
+    const list=notes.filter(n=>(n.title+' '+n.body).toLowerCase().includes(q))
+      .sort((a,b)=>(b.pinned-a.pinned)||(b.ts-a.ts));
+    $('#stickyGrid').innerHTML=list.map((n,i)=>`<article class="sticky" style="background:linear-gradient(160deg,${n.color},${n.color}dd);--i:${i};--rot:${(i%3-1)*1.6}deg">
+      <h4>${esc(n.title)||'Untitled'}</h4><p>${esc(n.body)}</p>
+      <div class="sticky-foot"><time>${new Date(n.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</time>
+      <button class="sticky-btn${n.pinned?' pinned':''}" data-act="pin" data-id="${n.id}" title="Pin"><i class="fa-solid fa-thumbtack"></i></button>
+      <button class="sticky-btn" data-act="edit" data-id="${n.id}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+      <button class="sticky-btn" data-act="del" data-id="${n.id}" title="Delete"><i class="fa-solid fa-trash"></i></button></div>
+    </article>`).join('');
+    $('#noteEmpty').hidden=list.length>0;
+    updateStats();
+  }
+  function resetNoteForm(){
+    editingId=null;$('#noteTitle').value='';$('#noteBody').value='';
+    $('#noteSubmit').innerHTML='<i class="fa-solid fa-plus"></i> Add Note';
+    $('#noteCancel').hidden=true;
+  }
+  $('#noteForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const title=$('#noteTitle').value.trim(), body=$('#noteBody').value.trim();
+    if(!title&&!body)return;
+    if(editingId){
+      const n=notes.find(x=>x.id===editingId);
+      if(n){n.title=title;n.body=body;n.color=selColor;n.ts=Date.now();}
+    }else{
+      notes.unshift({id:Date.now(),title,body,color:selColor,pinned:false,ts:Date.now()});
+    }
+    save('calNotesV1',notes);resetNoteForm();renderNotes();
+  });
+  $('#noteCancel').addEventListener('click',resetNoteForm);
+  $('#noteSearch').addEventListener('input',renderNotes);
+  $('#stickyGrid').addEventListener('click',e=>{
+    const btn=e.target.closest('[data-act]');if(!btn)return;
+    const id=+btn.dataset.id, n=notes.find(x=>x.id===id);if(!n)return;
+    if(btn.dataset.act==='del'){notes=notes.filter(x=>x.id!==id);if(editingId===id)resetNoteForm();}
+    if(btn.dataset.act==='pin'){n.pinned=!n.pinned;}
+    if(btn.dataset.act==='edit'){
+      editingId=id;$('#noteTitle').value=n.title;$('#noteBody').value=n.body;selColor=n.color;
+      $$('.color-dot').forEach(x=>x.classList.toggle('sel',x.dataset.color===selColor));
+      $('#noteSubmit').innerHTML='<i class="fa-solid fa-check"></i> Save Note';
+      $('#noteCancel').hidden=false;
+      $('#noteForm').scrollIntoView({behavior:'smooth',block:'center'});
+      $('#noteTitle').focus();return;
+    }
+    save('calNotesV1',notes);renderNotes();
+  });
+
+  function confetti(x,y){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const cols=['#f59e0b','#ec4899','#8b5cf6','#06b6d4','#22c55e'];
+    for(let i=0;i<22;i++){
+      const s=document.createElement('span');s.className='confetti-bit';
+      s.style.left=x+'px';s.style.top=y+'px';
+      s.style.background=cols[i%cols.length];
+      s.style.setProperty('--dx',(Math.random()*220-110)+'px');
+      document.body.appendChild(s);setTimeout(()=>s.remove(),1250);
+    }
+  }
+  function renderTodos(){
+    const list=todos.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done));
+    const today=new Date();today.setHours(0,0,0,0);
+    $('#todoList').innerHTML=list.map((t,i)=>{
+      let meta={high:'🔴 High',medium:'🟡 Medium',low:'🟢 Low'}[t.priority]||'';
+      if(t.due){
+        const due=new Date(t.due+'T00:00:00');
+        const overdue=!t.done&&due<today;
+        meta+=` · 📅 <span class="${overdue?'overdue':''}">${due.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}${overdue?' (overdue)':''}</span>`;
+      }
+      return `<li class="todo-item p-${t.priority}${t.done?' done':''}" style="--i:${i}">
+        <button class="todo-check" data-todo="toggle" data-id="${t.id}" aria-label="Mark done">${t.done?'<i class="fa-solid fa-check"></i>':''}</button>
+        <div class="todo-body"><div class="todo-text">${esc(t.text)}</div><div class="todo-meta">${meta}</div></div>
+        <button class="todo-del" data-todo="del" data-id="${t.id}" aria-label="Delete task"><i class="fa-solid fa-trash"></i></button>
+      </li>`;
+    }).join('');
+    $('#todoEmpty').hidden=list.length>0;
+    const done=todos.filter(t=>t.done).length;
+    const pct=todos.length?Math.round(done/todos.length*100):0;
+    $('#todoBar').style.width=pct+'%';$('#todoPct').textContent=pct+'%';
+    updateStats();
+  }
+  function updateStats(){
+    $('#statNotes').textContent=notes.length;
+    $('#statDone').textContent=todos.filter(t=>t.done).length;
+    $('#statLeft').textContent=todos.filter(t=>!t.done).length;
+  }
+  $('#todoForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const text=$('#todoText').value.trim();if(!text)return;
+    todos.unshift({id:Date.now(),text,priority:$('#todoPriority').value,due:$('#todoDue').value,done:false});
+    save('calTodosV1',todos);
+    $('#todoText').value='';$('#todoDue').value='';
+    renderTodos();
+  });
+  $('#todoList').addEventListener('click',e=>{
+    const btn=e.target.closest('[data-todo]');if(!btn)return;
+    const id=+btn.dataset.id, t=todos.find(x=>x.id===id);if(!t)return;
+    if(btn.dataset.todo==='del')todos=todos.filter(x=>x.id!==id);
+    if(btn.dataset.todo==='toggle'){
+      t.done=!t.done;
+      if(t.done){const r=btn.getBoundingClientRect();confetti(r.left+r.width/2,r.top);}
+    }
+    save('calTodosV1',todos);renderTodos();
+  });
+  $('#todoFilters').addEventListener('click',e=>{
+    const b=e.target.closest('[data-filter]');if(!b)return;
+    filter=b.dataset.filter;
+    $$('#todoFilters button').forEach(x=>x.classList.toggle('active',x===b));
+    renderTodos();
+  });
+  $('#todoClear').addEventListener('click',()=>{
+    todos=todos.filter(t=>!t.done);save('calTodosV1',todos);renderTodos();
+  });
+  renderNotes();renderTodos();
+})();

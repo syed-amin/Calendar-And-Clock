@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 <div class="bg-shapes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -25,6 +25,7 @@
     <button class="tab bn" data-tab="bangla" role="tab"><i class="fa-solid fa-language"></i><span>বাংলা ক্যালেন্ডার</span></button>
     <button class="tab bn" data-tab="ramadan" role="tab"><i class="fa-solid fa-moon"></i><span>রমজান ক্যালেন্ডার</span></button>
     <button class="tab bn" data-tab="holidays" role="tab"><i class="fa-solid fa-umbrella-beach"></i><span>সরকারি ছুটি</span></button>
+    <button class="tab" data-tab="note" role="tab"><i class="fa-solid fa-note-sticky"></i><span>📝 Note</span></button>
   </nav>
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark / light mode" title="Dark / Light mode"><i class="fa-solid fa-sun"></i></button>
 </header>
@@ -95,6 +96,48 @@
     <div class="holiday-list" id="holidayList"></div>
     <div class="note-card"><p>* চিহ্নিত ছুটিগুলো চাঁদ দেখার উপর নির্ভরশীল — তারিখ একদিন এদিক-ওদিক হতে পারে।</p></div>
   </section>
+
+  <!-- NOTE + TO-DO -->
+  <section class="panel" id="panel-note">
+    <div class="note-hero">
+      <div><p class="note-eyebrow">✨ STICKY NOTES + TO-DO</p><h2>📝 My Note Board</h2><p>Write, pin &amp; colour your notes — and finish your to-dos in style.</p></div>
+      <div class="note-stats"><div><b id="statNotes">0</b><span>Notes</span></div><div><b id="statDone">0</b><span>Done</span></div><div><b id="statLeft">0</b><span>Left</span></div></div>
+    </div>
+    <div class="note-layout">
+      <div class="note-main">
+        <form class="note-form" id="noteForm">
+          <input id="noteTitle" maxlength="60" placeholder="Note title…">
+          <textarea id="noteBody" rows="3" maxlength="500" placeholder="Write your note here…"></textarea>
+          <div class="note-form-row">
+            <div class="color-picker" id="colorPicker" aria-label="Note colour"></div>
+            <button type="submit" class="note-add-btn" id="noteSubmit"><i class="fa-solid fa-plus"></i> Add Note</button>
+            <button type="button" class="note-cancel" id="noteCancel" hidden>Cancel</button>
+          </div>
+        </form>
+        <div class="note-search"><i class="fa-solid fa-magnifying-glass"></i><input id="noteSearch" placeholder="Search notes…"></div>
+        <div class="sticky-grid" id="stickyGrid"></div>
+        <p class="note-empty" id="noteEmpty" hidden>No notes found. Add your first sticky note above 📌</p>
+      </div>
+      <aside class="todo-card">
+        <h3>✅ To-Do List</h3>
+        <div class="todo-progress"><div class="todo-bar"><span id="todoBar"></span></div><b id="todoPct">0%</b></div>
+        <form class="todo-form" id="todoForm">
+          <input id="todoText" maxlength="90" placeholder="New task…" required>
+          <div class="todo-form-row">
+            <select id="todoPriority" aria-label="Priority"><option value="low">🟢 Low</option><option value="medium" selected>🟡 Medium</option><option value="high">🔴 High</option></select>
+            <input type="date" id="todoDue" aria-label="Due date">
+            <button type="submit" aria-label="Add task"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </form>
+        <div class="todo-filters" id="todoFilters">
+          <button data-filter="all" class="active">All</button><button data-filter="active">Active</button><button data-filter="done">Done</button>
+        </div>
+        <ul class="todo-list" id="todoList"></ul>
+        <p class="note-empty" id="todoEmpty" hidden>Nothing here yet 🎉</p>
+        <button class="todo-clear" id="todoClear">Clear completed</button>
+      </aside>
+    </div>
+  </section>
 </main>
 
 
@@ -102,6 +145,6 @@
   <p>© 2027 Calendar &amp; Clock · <strong>Created by Syed Amin Hussain</strong> · <a href="https://syed-amin.github.io/" target="_blank" rel="noopener">syed-amin.github.io</a></p>
 </footer>
 
-<script src="js/app.js?v=5"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>

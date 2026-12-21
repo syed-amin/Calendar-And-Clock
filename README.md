@@ -7,6 +7,7 @@ Beautiful animated calendar web app. Created by **Syed Amin Hussain** — https:
 - **বাংলা ক্যালেন্ডার** — Bangla months of 2027 (বৈশাখ ১৪৩৪ – চৈত্র ১৪৩৪) per the revised Bangladesh calendar (1 Boishakh = 14 April), Bangla digits.
 - **রমজান ক্যালেন্ডার** — 30 roza, expected 9 Feb – 10 Mar 2027, Sylhet sehri/iftar timetable (সিলেটের সময়সূচি) (approximate, moon-sighting dependent), Jumatul Bida & Shab-e-Qadr marked.
 - **সরকারি ছুটি** — 2027 Bangladesh government holidays in Bangla.
+- **📝 Note** — colourful sticky-note board (add/edit/delete/pin, 8 colours, search, localStorage) + To-Do list (priority, due date, progress bar, filters, localStorage).
 - Dark/light mode (persisted), fully animated, responsive.
 
 Vanilla HTML/CSS/JS. Open `index.html` or visit https://syed-amin.github.io/Calendar-And-Clock/
