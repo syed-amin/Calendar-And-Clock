@@ -499,3 +499,5 @@ footer{flex-shrink:0;margin-top:auto}
 
 /* v16 mouse dot website teal colour */
 .mouse-dot2,.mouse-trail{background:#14b8a6!important}
+
+footer{border-top:none!important}
