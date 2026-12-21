@@ -37,7 +37,7 @@ function tickClock(){
   const t=bdNow();
   const h12=t.H%12||12, ampm=t.H>=12?'PM':'AM';
   $('#bdClock').textContent=`${String(h12).padStart(2,'0')}:${String(t.M).padStart(2,'0')}:${String(t.S).padStart(2,'0')} ${ampm}`;
-  $('#bdDate').textContent=`${t.wd}, ${t.d} ${MONTHS[t.m-1]} ${t.y} · Bangladesh Time`;
+  $('#bdDate').textContent=`${t.wd}, ${t.d} ${MONTHS[t.m-1]} ${t.y}`;
   $('#handS').style.transform=`rotate(${t.S*6}deg)`;
   $('#handM').style.transform=`rotate(${t.M*6+t.S*.1}deg)`;
   $('#handH').style.transform=`rotate(${(t.H%12)*30+t.M*.5}deg)`;

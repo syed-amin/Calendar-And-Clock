@@ -583,3 +583,5 @@ html[data-theme="light"] .clock-face::after{background:radial-gradient(ellipse 6
 .year-panel,.year-toggle,.year-btn,.year-chev{transition:none}
 .year-dropdown.open .year-option{animation:none;opacity:1;transform:none}
 }
+
+.clock-date{background:rgba(20,184,166,.07)!important}
