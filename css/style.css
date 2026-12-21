@@ -459,3 +459,9 @@ body.note-active main{padding-top:1.2rem}
 .todo-due-btn.has-date{padding-right:2.1rem}
 .todo-due-hidden{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
 @media(max-width:640px){.todo-due-wrap{flex:1 1 42%}}
+
+/* v13 footer always at bottom */
+html,body{min-height:100%}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+main{flex:1 0 auto;width:100%}
+footer{flex-shrink:0;margin-top:auto}
