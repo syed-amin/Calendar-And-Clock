@@ -18,6 +18,7 @@ syncThemeIcon();
 $$('.tab').forEach(tab=>tab.addEventListener('click',()=>{
   $$('.tab').forEach(t=>t.classList.toggle('active',t===tab));
   $$('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+tab.dataset.tab));
+  document.body.classList.toggle('note-active',tab.dataset.tab==='note');
   window.scrollTo({top:0,behavior:'smooth'});
 }));
 
@@ -202,7 +203,7 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
 
 /* ---------- v6: sticky notes + to-do ---------- */
 (function(){
-  const COLORS=['#fef08a','#fbcfe8','#bfdbfe','#bbf7d0','#fed7aa','#ddd6fe','#a5f3fc','#fecaca'];
+  const COLORS=['#fef9c3','#fce7f3','#dbeafe','#dcfce7','#ffedd5','#ede9fe','#ccfbf1','#fee2e2'];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const load=(k,seed)=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:seed;}catch(e){return seed;}};
   const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
@@ -230,7 +231,7 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
     const q=($('#noteSearch').value||'').toLowerCase();
     const list=notes.filter(n=>(n.title+' '+n.body).toLowerCase().includes(q))
       .sort((a,b)=>(b.pinned-a.pinned)||(b.ts-a.ts));
-    $('#stickyGrid').innerHTML=list.map((n,i)=>`<article class="sticky" style="background:linear-gradient(160deg,${n.color},${n.color}dd);--i:${i};--rot:${(i%3-1)*1.6}deg">
+    $('#stickyGrid').innerHTML=list.map((n,i)=>`<article class="sticky" style="background:${n.color};--i:${i};--rot:${(i%3-1)*1.6}deg">
       <h4>${esc(n.title)||'Untitled'}</h4><p>${esc(n.body)}</p>
       <div class="sticky-foot"><time>${new Date(n.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</time>
       <button class="sticky-btn${n.pinned?' pinned':''}" data-act="pin" data-id="${n.id}" title="Pin"><i class="fa-solid fa-thumbtack"></i></button>
@@ -277,7 +278,7 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
 
   function confetti(x,y){
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const cols=['#f59e0b','#ec4899','#8b5cf6','#06b6d4','#22c55e'];
+    const cols=['#14b8a6','#0f766e','#fbbf24','#94a3b8'];
     for(let i=0;i<22;i++){
       const s=document.createElement('span');s.className='confetti-bit';
       s.style.left=x+'px';s.style.top=y+'px';
