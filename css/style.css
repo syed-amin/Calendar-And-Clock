@@ -767,3 +767,55 @@ html[data-theme="light"] .bangla-today-mark{color:var(--accent-dark)}
   .bangla-today-dot,.days-grid span.day.bn-today{animation:none}
   .days-grid span.day.bn-today{transform:scale(1.1)}
 }
+
+/* v33 English calendar: today banner + clear daily today mark */
+.english-today{
+  display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;width:100%;
+  font-family:Inter,Sora,sans-serif;font-size:1.02rem;font-weight:600;
+  color:var(--text);text-align:left;cursor:pointer;
+  background:var(--accent-soft);border:1px solid var(--accent);
+  border-radius:14px;padding:.7rem 1rem;margin:.6rem 0 1.1rem;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.english-today:hover:not(:disabled){
+  transform:translateY(-1px);border-color:var(--accent-dark);
+  box-shadow:0 10px 26px rgba(15,118,110,.28);
+}
+.english-today:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.english-today:disabled{cursor:default;opacity:.85}
+.english-today strong{font-weight:800}
+.english-today-mark{color:var(--accent-dark);font-weight:700}
+.english-today-dot{
+  flex:none;width:11px;height:11px;border-radius:50%;
+  background:var(--accent-dark);box-shadow:0 0 0 0 rgba(20,184,166,.55);
+  animation:enTodayDot 1.8s ease-out infinite;
+}
+@keyframes enTodayDot{
+  0%{box-shadow:0 0 0 0 rgba(20,184,166,.55)}
+  70%{box-shadow:0 0 0 10px rgba(20,184,166,0)}
+  100%{box-shadow:0 0 0 0 rgba(20,184,166,0)}
+}
+/* Marked today cell in the English grid: solid teal + clear pulsing ring */
+.days-grid span.day.en-today{
+  background:var(--accent-dark);color:#fff;font-weight:800;position:relative;z-index:1;
+  box-shadow:0 6px 16px rgba(15,118,110,.5),0 0 0 2px var(--accent);
+  animation:enTodayPulse 1.8s ease-in-out infinite;
+}
+@keyframes enTodayPulse{
+  0%,100%{transform:scale(1.08);box-shadow:0 6px 16px rgba(15,118,110,.5),0 0 0 2px var(--accent),0 0 0 4px rgba(20,184,166,.35)}
+  50%{transform:scale(1.2);box-shadow:0 8px 20px rgba(15,118,110,.6),0 0 0 2px var(--accent),0 0 0 8px rgba(20,184,166,.12)}
+}
+@media(max-width:560px){
+  .english-today{font-size:.95rem;padding:.65rem .85rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .english-today,.english-today-dot,.days-grid span.day.en-today{animation:none;transition:none}
+  .days-grid span.day.en-today{transform:scale(1.1)}
+}
+
+/* v34 today mark nicer animation */
+.days-grid span.day.en-today,.days-grid span.day.bn-today{position:relative;animation:todayPulse 1.8s ease-in-out infinite!important}
+.days-grid span.day.en-today::after,.days-grid span.day.bn-today::after{content:"";position:absolute;inset:-5px;border:2px solid rgba(20,184,166,.65);border-radius:50%;animation:todayRing 1.8s ease-out infinite}
+@keyframes todayPulse{0%,100%{transform:scale(1.08);box-shadow:0 0 0 0 rgba(20,184,166,.55)}50%{transform:scale(1.18);box-shadow:0 0 18px 4px rgba(20,184,166,.55)}}
+@keyframes todayRing{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){.days-grid span.day.en-today,.days-grid span.day.bn-today{animation:none!important}.days-grid span.day.en-today::after,.days-grid span.day.bn-today::after{display:none}}

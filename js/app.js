@@ -86,18 +86,43 @@ tickClock();setInterval(tickClock,1000);
 
 /* ---------- English calendar 2020–2030, default 2027 ---------- */
 const WEEK=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function englishTodayLabel(t){
+  return `${t.wd}, ${t.d} ${MONTHS[t.m-1]} ${t.y}`;
+}
+function updateEnglishTodayBanner(selectedYear){
+  const banner=$('#englishToday');
+  if(!banner)return;
+  const t=bdNow();
+  const inSelectedYear=selectedYear===t.y;
+  const inRange=t.y>=2020&&t.y<=2030;
+  const note=inSelectedYear
+    ?' <span class="english-today-mark">(marked below)</span>'
+    :(inRange
+      ?` <span class="english-today-mark">(today is in ${t.y} — click to view)</span>`
+      :` <span class="english-today-mark">(today is in ${t.y})</span>`);
+  banner.innerHTML=`<span class="english-today-dot" aria-hidden="true"></span>`
+    +`<span>Today: <strong>${englishTodayLabel(t)}</strong>${note}</span>`;
+  banner.disabled=!inRange;
+  banner.title=inSelectedYear
+    ?'Go to today in the calendar below'
+    :(inRange?`Show ${t.y} calendar with today marked`:'');
+  banner.setAttribute('aria-label',`Today: ${englishTodayLabel(t)}${inSelectedYear?', marked below':(inRange?`. Click to show ${t.y} calendar`:'')}`);
+}
 function monthCardHTML(year,month,i){
   const first=new Date(year,month,1), startDay=first.getDay();
   const days=new Date(year,month+1,0).getDate();
   const now=bdNow();
+  const hasToday=now.y===year&&now.m===month+1;
   let cells='';
   for(let e=0;e<startDay;e++)cells+='<span class="empty"></span>';
   for(let d=1;d<=days;d++){
     const wd=(startDay+d-1)%7;
-    const cls=['day',wd===5||wd===6?'wknd':'',(now.y===year&&now.m===month+1&&now.d===d)?'today':''].join(' ').trim();
-    cells+=`<span class="${cls}">${d}</span>`;
+    const isToday=hasToday&&now.d===d;
+    const cls=['day',wd===5||wd===6?'wknd':'',isToday?'today en-today':''].join(' ').trim();
+    const label=isToday?` title="Today — ${englishTodayLabel(now)}" aria-label="Today, ${englishTodayLabel(now)}"`:'';
+    cells+=`<span class="${cls}"${label}>${d}</span>`;
   }
-  return `<article class="month-card" style="--i:${i}" data-year="${year}" data-month="${month}">
+  return `<article class="month-card${hasToday?' has-today':''}" style="--i:${i}" data-year="${year}" data-month="${month}">
     <div class="month-title"><h3>${MONTHS[month]}</h3><small>${year}</small></div>
     <div class="week-row">${WEEK.map((w,j)=>`<span class="${j===5||j===6?'wknd':''}">${w}</span>`).join('')}</div>
     <div class="days-grid">${cells}</div>
@@ -153,9 +178,17 @@ function renderYear(year){
   $('#yearNext').disabled=year>=2030;
   $('#calYearTitle').textContent=year;
   $('#monthsGrid').innerHTML=MONTHS.map((_,m)=>monthCardHTML(year,m,m)).join('');
+  updateEnglishTodayBanner(year);
 }
 $('#yearPrev').addEventListener('click',()=>renderYear(currentYear-1));
 $('#yearNext').addEventListener('click',()=>renderYear(currentYear+1));
+$('#englishToday').addEventListener('click',()=>{
+  const t=bdNow();
+  if(t.y<2020||t.y>2030)return;
+  if(currentYear!==t.y)renderYear(t.y);
+  const todayCard=$('#monthsGrid .month-card.has-today');
+  if(todayCard)todayCard.scrollIntoView({behavior:'smooth',block:'center'});
+});
 renderYear(2027);
 
 /* ---------- Bangla calendar 2027 (Boishakh 1434 – Choitro 1434) ---------- */
