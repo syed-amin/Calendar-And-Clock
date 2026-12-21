@@ -440,3 +440,9 @@ html[data-theme=light] .todo-form-row input[type=date]{color-scheme:light}
 /* v10: Note tab hides top hero/clock */
 body.note-active .hero{display:none}
 body.note-active main{padding-top:1.2rem}
+
+/* v11 simple mouse animation: soft teal ring follows */
+.mouse-ring{position:fixed;left:0;top:0;width:34px;height:34px;border:2px solid rgba(20,184,166,.75);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s,background .25s}
+.mouse-ring.big{width:52px;height:52px;background:rgba(20,184,166,.10);border-color:rgba(20,184,166,.95)}
+.mouse-dot2{position:fixed;left:0;top:0;width:6px;height:6px;border-radius:50%;background:#14b8a6;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+@media(hover:none),(pointer:coarse){.mouse-ring,.mouse-dot2{display:none}}

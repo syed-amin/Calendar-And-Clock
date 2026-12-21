@@ -343,3 +343,6 @@ $('#holidayCount').textContent=`মোট ${bn(HOLIDAYS.length)}টি ছুট
   });
   renderNotes();renderTodos();
 })();
+
+/* simple mouse ring */
+(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const r=document.createElement('div');r.className='mouse-ring';const d=document.createElement('div');d.className='mouse-dot2';document.body.append(r,d);let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;d.style.left=x+'px';d.style.top=y+'px';r.classList.toggle('big',!!e.target.closest('a,button,.month-card,.sticky,.tab,input,select,textarea'))});(function loop(){rx+=(x-rx)*.16;ry+=(y-ry)*.16;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(loop)})()})();
