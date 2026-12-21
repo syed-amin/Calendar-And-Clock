@@ -15,10 +15,14 @@ themeBtn.addEventListener('click',()=>{
 syncThemeIcon();
 
 /* ---------- tabs ---------- */
+let activeTab='calendar';
 $$('.tab').forEach(tab=>tab.addEventListener('click',()=>{
+  activeTab=tab.dataset.tab;
   $$('.tab').forEach(t=>t.classList.toggle('active',t===tab));
   $$('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+tab.dataset.tab));
   document.body.classList.toggle('note-active',['note','holiday','holidays','suti'].includes(tab.dataset.tab));
+  document.body.classList.toggle('bangla-active',tab.dataset.tab==='bangla');
+  tickClock();
   window.scrollTo({top:0,behavior:'smooth'});
 }));
 
@@ -33,11 +37,47 @@ function bdNow(){
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const BN_MONTHS_GREG=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const BN_WEEKDAYS={Sunday:'রবিবার',Monday:'সোমবার',Tuesday:'মঙ্গলবার',Wednesday:'বুধবার',Thursday:'বৃহস্পতিবার',Friday:'শুক্রবার',Saturday:'শনিবার'};
+/* Revised BD Bangla calendar: fixed Gregorian start date of each Bangla month.
+   1 Boishakh = 14 Apr, 1 Poush = 16 Dec, 1 Falgun = 14 Feb, 1 Choitro = 15 Mar, etc. */
+const BN_MONTH_STARTS=[ /* in Gregorian calendar order */
+  {name:'মাঘ',m:1,d:15},{name:'ফাল্গুন',m:2,d:14},{name:'চৈত্র',m:3,d:15},
+  {name:'বৈশাখ',m:4,d:14},{name:'জ্যৈষ্ঠ',m:5,d:15},{name:'আষাঢ়',m:6,d:15},
+  {name:'শ্রাবণ',m:7,d:16},{name:'ভাদ্র',m:8,d:16},{name:'আশ্বিন',m:9,d:16},
+  {name:'কার্তিক',m:10,d:17},{name:'অগ্রহায়ণ',m:11,d:16},{name:'পৌষ',m:12,d:16}
+];
+function banglaDate(y,m,d){
+  const date=Date.UTC(y,m-1,d);
+  let name='পৌষ',start=Date.UTC(y-1,11,16); /* before 15 Jan: Poush of previous Dec */
+  for(const s of BN_MONTH_STARTS){
+    const st=Date.UTC(y,s.m-1,s.d);
+    if(date>=st){name=s.name;start=st;}
+  }
+  const day=Math.round((date-start)/86400000)+1;
+  const year=(m>4||(m===4&&d>=14))?y-593:y-594; /* new Bangla year starts 14 Apr */
+  return{day,month:name,year};
+}
+function banglaTodayLine(t){ /* e.g. ৭ পৌষ ১৪৩৩ · 22 December 2026 */
+  const b=banglaDate(t.y,t.m,t.d);
+  return `${bn(b.day)} ${b.month} ${bn(b.year)} · ${t.d} ${MONTHS[t.m-1]} ${t.y}`;
+}
+let lastBdDateKey=null;
 function tickClock(){
   const t=bdNow();
   const h12=t.H%12||12, ampm=t.H>=12?'PM':'AM';
   $('#bdClock').textContent=`${String(h12).padStart(2,'0')}:${String(t.M).padStart(2,'0')}:${String(t.S).padStart(2,'0')} ${ampm}`;
-  $('#bdDate').textContent=`${t.wd}, ${t.d} ${MONTHS[t.m-1]} ${t.y}`;
+  /* Bangla tab: no English time/date line — direct Bangla date + English date.
+     Other tabs keep the usual English weekday/date line. */
+  $('#bdDate').textContent=activeTab==='bangla'
+    ?banglaTodayLine(t)
+    :`${t.wd}, ${t.d} ${MONTHS[t.m-1]} ${t.y}`;
+  /* Auto-update the today mark when the BD date rolls over at midnight */
+  const dateKey=`${t.y}-${t.m}-${t.d}`;
+  if(lastBdDateKey===null){lastBdDateKey=dateKey;}
+  else if(dateKey!==lastBdDateKey){
+    lastBdDateKey=dateKey;
+    renderBanglaCalendar();
+    renderYear(currentYear);
+  }
   $('#handS').style.transform=`rotate(${t.S*6}deg)`;
   $('#handM').style.transform=`rotate(${t.M*6+t.S*.1}deg)`;
   $('#handH').style.transform=`rotate(${(t.H%12)*30+t.M*.5}deg)`;
@@ -137,20 +177,42 @@ const BANGLA_MONTHS=[
 const BN_WEEK_SHORT=['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'];
 function banglaCardHTML(m,i){
   const startDay=new Date(m.start[0],m.start[1],m.start[2]).getDay();
-  let cells='';
+  const now=bdNow();
+  let cells='',hasToday=false;
   for(let e=0;e<startDay;e++)cells+='<span class="empty"></span>';
   for(let d=1;d<=m.days;d++){
     const wd=(startDay+d-1)%7;
-    cells+=`<span class="day${wd===5||wd===6?' wknd':''}">${bn(d)}</span>`;
+    const cell=new Date(m.start[0],m.start[1],m.start[2]+d-1);
+    const isToday=cell.getFullYear()===now.y&&cell.getMonth()+1===now.m&&cell.getDate()===now.d;
+    if(isToday)hasToday=true;
+    const label=isToday?` title="আজ — ${bn(d)} ${m.name} ১৪৩৪" aria-label="আজ, ${bn(d)} ${m.name} ১৪৩৪"`:'';
+    cells+=`<span class="day${wd===5||wd===6?' wknd':''}${isToday?' today bn-today':''}"${label}>${bn(d)}</span>`;
   }
-  return `<article class="month-card" style="--i:${i}">
+  return `<article class="month-card${hasToday?' has-today':''}" style="--i:${i}">
     <div class="month-title"><h3>${m.name}</h3><small>১৪৩৪ বঙ্গাব্দ</small></div>
     <div class="week-row">${BN_WEEK_SHORT.map((w,j)=>`<span class="${j===5||j===6?'wknd':''}">${w}</span>`).join('')}</div>
     <div class="days-grid">${cells}</div>
     <div class="month-foot"><span>${bn(m.days)} দিন</span><span>${m.range}</span></div>
   </article>`;
 }
-$('#banglaGrid').innerHTML=BANGLA_MONTHS.map(banglaCardHTML).join('');
+function renderBanglaCalendar(){
+  $('#banglaGrid').innerHTML=BANGLA_MONTHS.map(banglaCardHTML).join('');
+  const t=bdNow(), b=banglaDate(t.y,t.m,t.d);
+  /* Displayed months run 14 Apr 2027 (1 Boishakh 1434) – 13 Apr 2028 (30 Choitro 1434).
+     Today may fall outside them (e.g. Dec 2026 is Poush 1433) — then no cell is
+     marked, but today's Bangla + English date is always shown here. */
+  const first=BANGLA_MONTHS[0].start, lastM=BANGLA_MONTHS[BANGLA_MONTHS.length-1];
+  const lastDate=new Date(lastM.start[0],lastM.start[1],lastM.start[2]+lastM.days-1);
+  const todayMs=Date.UTC(t.y,t.m-1,t.d);
+  const inRange=todayMs>=Date.UTC(first[0],first[1],first[2])
+    &&todayMs<=Date.UTC(lastDate.getFullYear(),lastDate.getMonth(),lastDate.getDate());
+  $('#banglaToday').innerHTML=`<span class="bangla-today-dot" aria-hidden="true"></span>`
+    +`<span>আজ: <strong>${BN_WEEKDAYS[t.wd]}, ${bn(b.day)} ${b.month} ${bn(b.year)} বঙ্গাব্দ</strong>`
+    +` · ${t.d} ${MONTHS[t.m-1]} ${t.y}`
+    +(inRange?' <span class="bangla-today-mark">(নিচের ক্যালেন্ডারে mark করা আছে)</span>':'')
+    +`</span>`;
+}
+renderBanglaCalendar();
 
 /* ---------- Ramadan 2027: 9 Feb – 10 Mar, 30 roza, Sylhet timetable ---------- */
 function fmtBnTime(totalMin){

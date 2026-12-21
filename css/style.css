@@ -715,3 +715,55 @@ html[data-theme="light"] .clock-picker{box-shadow:0 30px 70px rgba(15,23,42,.28)
 @media(max-width:560px){.clock-card{width:100%}.clock-time{font-size:clamp(1.5rem,7vw,2rem)}.clock-date{font-size:.82rem}}
 
 .clock-design-badge{display:none!important}
+
+/* v32 Bangla calendar: today mark + Bangla/English date under clock */
+/* Bangla tab: hide English digital time, date line becomes Bangla + English date */
+body.bangla-active .clock-time{display:none}
+body.bangla-active .clock-info{min-width:min(330px,60vw)}
+body.bangla-active .clock-date{
+  font-family:"Noto Sans Bengali","Hind Siliguri",Sora,sans-serif;
+  font-size:1.32rem;font-weight:800;line-height:1.4;color:var(--text);
+  background:var(--accent-soft);padding:.5rem 1.05rem;border-radius:14px;
+  white-space:normal;text-align:center;margin-top:0;
+}
+/* Today banner above the Bangla months (always shown, even outside 2027 range) */
+.bangla-today{
+  display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-family:"Noto Sans Bengali","Hind Siliguri",Inter,sans-serif;
+  font-size:1.02rem;font-weight:600;color:var(--text);
+  background:var(--accent-soft);border:1px solid var(--accent);
+  border-radius:14px;padding:.7rem 1rem;margin:.6rem 0 1.1rem;
+}
+.bangla-today strong{font-weight:800}
+.bangla-today-mark{color:var(--accent-dark);font-weight:700}
+html[data-theme="light"] .bangla-today-mark{color:var(--accent-dark)}
+.bangla-today-dot{
+  flex:none;width:11px;height:11px;border-radius:50%;
+  background:var(--accent-dark);box-shadow:0 0 0 0 rgba(20,184,166,.55);
+  animation:bnTodayDot 1.8s ease-out infinite;
+}
+@keyframes bnTodayDot{
+  0%{box-shadow:0 0 0 0 rgba(20,184,166,.55)}
+  70%{box-shadow:0 0 0 10px rgba(20,184,166,0)}
+  100%{box-shadow:0 0 0 0 rgba(20,184,166,0)}
+}
+/* Marked today cell in the Bangla grid: solid teal + clear pulsing ring */
+.days-grid span.day.bn-today{
+  background:var(--accent-dark);color:#fff;font-weight:800;position:relative;z-index:1;
+  box-shadow:0 6px 16px rgba(15,118,110,.5),0 0 0 2px var(--accent);
+  animation:bnTodayPulse 1.8s ease-in-out infinite;
+}
+@keyframes bnTodayPulse{
+  0%,100%{transform:scale(1.08);box-shadow:0 6px 16px rgba(15,118,110,.5),0 0 0 2px var(--accent),0 0 0 4px rgba(20,184,166,.35)}
+  50%{transform:scale(1.2);box-shadow:0 8px 20px rgba(15,118,110,.6),0 0 0 2px var(--accent),0 0 0 8px rgba(20,184,166,.12)}
+}
+.month-card.has-today{border-color:var(--accent);box-shadow:0 14px 34px rgba(15,118,110,.35)}
+@media(max-width:560px){
+  body.bangla-active .clock-info{min-width:0}
+  body.bangla-active .clock-date{font-size:1.05rem;padding:.45rem .7rem}
+  .bangla-today{font-size:.95rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .bangla-today-dot,.days-grid span.day.bn-today{animation:none}
+  .days-grid span.day.bn-today{transform:scale(1.1)}
+}
