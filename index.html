@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
 <div class="bg-shapes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -56,7 +56,10 @@
       <h2><i class="fa-solid fa-calendar-days"></i> <span id="calYearTitle">2027</span> Calendar</h2>
       <div class="year-picker">
         <button class="year-btn" id="yearPrev" aria-label="Previous year"><i class="fa-solid fa-chevron-left"></i></button>
-        <select id="yearSelect" aria-label="Select year 2020 to 2030"></select>
+        <div class="year-dropdown" id="yearDropdown">
+          <button class="year-toggle" id="yearToggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Select year 2020 to 2030"><span id="yearLabel">2027</span><i class="fa-solid fa-chevron-down year-chev" aria-hidden="true"></i></button>
+          <div class="year-panel" id="yearPanel" role="listbox" aria-label="Years 2020 to 2030"></div>
+        </div>
         <button class="year-btn" id="yearNext" aria-label="Next year"><i class="fa-solid fa-chevron-right"></i></button>
       </div>
     </div>
@@ -146,6 +149,6 @@
   <p>© 2027 Calendar &amp; Clock · <strong>Created by Syed Amin Hussain</strong> · <a class="creator-img-link" href="https://syed-amin.github.io/" target="_blank" rel="noopener" title="Syed Amin Hussain — Portfolio"><img src="img/creator.svg" alt="Syed Amin Hussain"></a></p>
 </footer>
 
-<script src="js/app.js?v=22"></script>
+<script src="js/app.js?v=23"></script>
 </body>
 </html>

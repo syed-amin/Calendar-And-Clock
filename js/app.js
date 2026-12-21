@@ -64,21 +64,58 @@ function monthCardHTML(year,month,i){
     <div class="month-foot"><span>${days} days</span><span>Starts ${WEEK[startDay]}</span></div>
   </article>`;
 }
-const yearSelect=$('#yearSelect');
+/* Custom animated year dropdown 2020-2030 */
+const yearDropdown=$('#yearDropdown'),yearToggle=$('#yearToggle'),yearPanel=$('#yearPanel'),yearLabel=$('#yearLabel');
+let currentYear=2027;
+const yearOptions=[];
 for(let y=2020;y<=2030;y++){
-  const o=document.createElement('option');o.value=y;o.textContent=y;
-  if(y===2027)o.selected=true;
-  yearSelect.appendChild(o);
+  const b=document.createElement('button');
+  b.type='button';b.className='year-option';b.textContent=y;b.dataset.year=y;
+  b.setAttribute('role','option');b.style.setProperty('--i',y-2020);
+  b.addEventListener('click',()=>{renderYear(y);closeYearPanel();yearToggle.focus();});
+  yearPanel.appendChild(b);yearOptions.push(b);
 }
+function openYearPanel(){
+  yearDropdown.classList.add('open');yearToggle.setAttribute('aria-expanded','true');
+  const sel=yearOptions.find(b=>+b.dataset.year===currentYear);
+  if(sel)setTimeout(()=>sel.focus(),60);
+}
+function closeYearPanel(){
+  yearDropdown.classList.remove('open');yearToggle.setAttribute('aria-expanded','false');
+}
+yearToggle.addEventListener('click',e=>{
+  e.stopPropagation();
+  yearDropdown.classList.contains('open')?closeYearPanel():openYearPanel();
+});
+document.addEventListener('click',e=>{if(!yearDropdown.contains(e.target))closeYearPanel();});
+yearDropdown.addEventListener('keydown',e=>{
+  const open=yearDropdown.classList.contains('open');
+  if(e.key==='Escape'&&open){closeYearPanel();yearToggle.focus();return;}
+  if(!open&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();openYearPanel();return;}
+  if(!open)return;
+  const idx=yearOptions.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'){e.preventDefault();(yearOptions[Math.min(10,idx+1)]||yearOptions[0]).focus();}
+  else if(e.key==='ArrowUp'){e.preventDefault();(yearOptions[Math.max(0,idx-1)]||yearOptions[10]).focus();}
+  else if(e.key==='Home'){e.preventDefault();yearOptions[0].focus();}
+  else if(e.key==='End'){e.preventDefault();yearOptions[10].focus();}
+  else if(e.key==='Tab'){closeYearPanel();}
+});
 function renderYear(year){
   year=Math.min(2030,Math.max(2020,year));
-  yearSelect.value=year;
+  currentYear=year;
+  yearLabel.textContent=year;
+  yearOptions.forEach(b=>{
+    const sel=+b.dataset.year===year;
+    b.classList.toggle('selected',sel);
+    b.setAttribute('aria-selected',sel?'true':'false');
+  });
+  $('#yearPrev').disabled=year<=2020;
+  $('#yearNext').disabled=year>=2030;
   $('#calYearTitle').textContent=year;
   $('#monthsGrid').innerHTML=MONTHS.map((_,m)=>monthCardHTML(year,m,m)).join('');
 }
-yearSelect.addEventListener('change',()=>renderYear(+yearSelect.value));
-$('#yearPrev').addEventListener('click',()=>renderYear(+yearSelect.value-1));
-$('#yearNext').addEventListener('click',()=>renderYear(+yearSelect.value+1));
+$('#yearPrev').addEventListener('click',()=>renderYear(currentYear-1));
+$('#yearNext').addEventListener('click',()=>renderYear(currentYear+1));
 renderYear(2027);
 
 /* ---------- Bangla calendar 2027 (Boishakh 1434 – Choitro 1434) ---------- */
