@@ -501,3 +501,6 @@ footer{flex-shrink:0;margin-top:auto}
 .mouse-dot2,.mouse-trail{background:#14b8a6!important}
 
 footer{border-top:none!important}
+
+/* v19 logo shifted right to marked box */
+@media(min-width:861px){.logo{margin-left:340px}}
