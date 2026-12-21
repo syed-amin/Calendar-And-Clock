@@ -713,3 +713,5 @@ html[data-theme="light"] .clock-picker{box-shadow:0 30px 70px rgba(15,23,42,.28)
 .clock-time{font-variant-numeric:tabular-nums;white-space:nowrap}
 .clock-date{white-space:nowrap}
 @media(max-width:560px){.clock-card{width:100%}.clock-time{font-size:clamp(1.5rem,7vw,2rem)}.clock-date{font-size:.82rem}}
+
+.clock-design-badge{display:none!important}
